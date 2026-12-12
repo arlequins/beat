@@ -2,6 +2,13 @@
 
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.80.0](https://github.com/arlequins/beat/compare/beat-v1.79.0...beat-v1.80.0) (2026-12-12)
+
+
+### Features
+
+* **web:** showcase Tokyo and Korea work with localized case studies ([#413](https://github.com/arlequins/beat/issues/413)) ([fb70980](https://github.com/arlequins/beat/commit/fb70980e7ca5085daa8618c82f206485b4d2e3de))
+
 ## [1.79.0](https://github.com/arlequins/beat/compare/beat-v1.78.4...beat-v1.79.0) (2026-12-12)
 
 
