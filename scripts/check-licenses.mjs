@@ -2,9 +2,15 @@
 import { execFileSync } from "node:child_process";
 
 const deniedLicenses = ["AGPL-1.0", "AGPL-3.0", "GPL-2.0", "GPL-3.0"];
-const output = execFileSync("pnpm", ["licenses", "list", "--prod", "--json"], {
-  encoding: "utf8",
-});
+const cli = process.env.npm_execpath;
+const args = ["licenses", "list", "--prod", "--json"];
+const output = execFileSync(
+  cli ? process.execPath : "pnpm",
+  cli ? [cli, ...args] : args,
+  {
+    encoding: "utf8",
+  },
+);
 const report = JSON.parse(output);
 const denied = [];
 

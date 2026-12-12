@@ -8,7 +8,8 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import { HomeScene } from "~/components/blog/home-scene";
-import { siteAssetPath } from "~/config/site";
+import { PortfolioKnot } from "~/components/blog/portfolio-knot";
+import { siteAssetPath, siteConfig } from "~/config/site";
 import { projects } from "~/lib/blog-data";
 import { getStories } from "~/lib/fiction";
 import { getNovelCollections } from "~/lib/fiction-catalog";
@@ -72,67 +73,38 @@ export async function HomeIndex({ locale }: { locale: Locale }) {
   return (
     <HomeScene>
       <div className="home-index">
-        <h1 className="index-signature">
-          Arlequin <span>×</span> Lumen
-        </h1>
-        <p className="index-role">{text.role}</p>
-        <nav
-          className="index-destinations"
-          aria-label={
-            locale === "ko"
-              ? "콘텐츠"
-              : locale === "ja"
-                ? "コンテンツ"
-                : "Content"
-          }
-        >
-          <Link
-            href={localePath(locale, "/posts/")}
-            className="index-route index-route-writing"
-          >
-            <div className="index-route-top">
-              <NotebookPen size={22} aria-hidden="true" />
-              <ArrowUpRight size={18} aria-hidden="true" />
+        <header className="portfolio-intro">
+          <div>
+            <p className="portfolio-author">
+              Wonho An <span>/</span> Arlequin
+            </p>
+            <h1 className="index-signature">
+              {locale === "ko"
+                ? "웹 제품을 설계하고 직접 운영합니다."
+                : locale === "ja"
+                  ? "ウェブサービスを設計し、運用しています。"
+                  : "I build and run web products."}
+            </h1>
+            <p className="index-role">{text.role}</p>
+            <div className="portfolio-links">
+              <a href="#index-featured-title">
+                {text.featuredWork}
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
+              <a href={siteConfig.links.github}>
+                GitHub <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
+              <a href={`mailto:${siteConfig.email}`}>
+                {locale === "ko"
+                  ? "이메일"
+                  : locale === "ja"
+                    ? "メール"
+                    : "Email"}
+              </a>
             </div>
-            <span>{copy[locale].writing}</span>
-            <span className="index-route-detail">{posts.length}</span>
-          </Link>
-          <Link
-            href={localePath(locale, "/gourmet/")}
-            className="index-route index-route-gourmet"
-          >
-            <div className="index-route-top">
-              <Utensils size={22} aria-hidden="true" />
-              <ArrowUpRight size={18} aria-hidden="true" />
-            </div>
-            <span>Gourmet</span>
-            <span className="index-route-detail">{text.meals}</span>
-          </Link>
-          <Link
-            href={localePath(locale, "/fiction/")}
-            className="index-route index-route-fiction"
-          >
-            <div className="index-route-top">
-              <BookOpen size={22} aria-hidden="true" />
-              <ArrowUpRight size={18} aria-hidden="true" />
-            </div>
-            <span>{copy[locale].fiction}</span>
-            <span className="index-route-detail">
-              {novels.length} {text.novels}
-            </span>
-          </Link>
-          <Link
-            href={localePath(locale, "/characters/")}
-            className="index-route index-route-characters"
-          >
-            <div className="index-route-top">
-              <Sparkles size={22} aria-hidden="true" />
-              <ArrowUpRight size={18} aria-hidden="true" />
-            </div>
-            <span>{copy[locale].characters}</span>
-            <span className="index-route-detail">{text.meetCharacters}</span>
-          </Link>
-        </nav>
+          </div>
+          <PortfolioKnot />
+        </header>
         {projects[0] && featuredProject ? (
           <section
             aria-labelledby="index-featured-title"
@@ -143,12 +115,17 @@ export async function HomeIndex({ locale }: { locale: Locale }) {
             </p>
             <div className="index-featured-copy">
               <h2>
-                <Link href={localePath(locale, `/work/${projects[0].slug}/`)}>
+                <Link
+                  prefetch={false}
+                  href={localePath(locale, `/work/${projects[0].slug}/`)}
+                >
                   {featuredProject.title}
                 </Link>
               </h2>
               <p>{featuredProject.description}</p>
+              <p className="portfolio-stack">{projects[0].stack.join(" · ")}</p>
               <Link
+                prefetch={false}
                 className="index-featured-action"
                 href={localePath(locale, `/work/${projects[0].slug}/`)}
               >
@@ -158,6 +135,7 @@ export async function HomeIndex({ locale }: { locale: Locale }) {
             </div>
             {projects[0].image ? (
               <Link
+                prefetch={false}
                 aria-label={featuredProject.title}
                 className="index-featured-media"
                 href={localePath(locale, `/work/${projects[0].slug}/`)}
@@ -173,15 +151,99 @@ export async function HomeIndex({ locale }: { locale: Locale }) {
             ) : null}
           </section>
         ) : null}
+        <details className="index-projects" id="work">
+          <summary>
+            {text.projects}
+            <span>{projects.length}</span>
+          </summary>
+          <ul>
+            {projects.map((project) => (
+              <li key={project.slug}>
+                <Link
+                  prefetch={false}
+                  href={localePath(locale, `/work/${project.slug}/`)}
+                >
+                  {localizedProjectCopy(locale, project).title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </details>
+        <nav
+          className="index-destinations"
+          aria-label={
+            locale === "ko"
+              ? "콘텐츠"
+              : locale === "ja"
+                ? "コンテンツ"
+                : "Content"
+          }
+        >
+          <Link
+            prefetch={false}
+            href={localePath(locale, "/posts/")}
+            className="index-route index-route-writing"
+          >
+            <div className="index-route-top">
+              <NotebookPen size={22} aria-hidden="true" />
+              <ArrowUpRight size={18} aria-hidden="true" />
+            </div>
+            <span>{copy[locale].writing}</span>
+            <span className="index-route-detail">{posts.length}</span>
+          </Link>
+          <Link
+            prefetch={false}
+            href={localePath(locale, "/gourmet/")}
+            className="index-route index-route-gourmet"
+          >
+            <div className="index-route-top">
+              <Utensils size={22} aria-hidden="true" />
+              <ArrowUpRight size={18} aria-hidden="true" />
+            </div>
+            <span>Gourmet</span>
+            <span className="index-route-detail">{text.meals}</span>
+          </Link>
+          <Link
+            prefetch={false}
+            href={localePath(locale, "/fiction/")}
+            className="index-route index-route-fiction"
+          >
+            <div className="index-route-top">
+              <BookOpen size={22} aria-hidden="true" />
+              <ArrowUpRight size={18} aria-hidden="true" />
+            </div>
+            <span>{copy[locale].fiction}</span>
+            <span className="index-route-detail">
+              {novels.length} {text.novels}
+            </span>
+          </Link>
+          <Link
+            prefetch={false}
+            href={localePath(locale, "/characters/")}
+            className="index-route index-route-characters"
+          >
+            <div className="index-route-top">
+              <Sparkles size={22} aria-hidden="true" />
+              <ArrowUpRight size={18} aria-hidden="true" />
+            </div>
+            <span>{copy[locale].characters}</span>
+            <span className="index-route-detail">{text.meetCharacters}</span>
+          </Link>
+        </nav>
         <section className="index-latest" aria-labelledby="index-latest">
           <div className="index-section-heading">
             <h2 id="index-latest">{text.latest}</h2>
-            <Link href={localePath(locale, "/posts/")}>{text.all}</Link>
+            <Link prefetch={false} href={localePath(locale, "/posts/")}>
+              {text.all}
+            </Link>
           </div>
           <ul className="index-notes">
             {posts.slice(0, 3).map((post) => (
               <li key={post.slug}>
-                <Link href={localePath(locale, `/posts/${post.slug}/`)}>
+                <Link
+                  prefetch={false}
+                  href={localePath(locale, `/posts/${post.slug}/`)}
+                >
                   <time dateTime={post.publishedAt}>
                     {post.publishedAt.slice(5).replace("-", ".")}
                   </time>
@@ -213,6 +275,7 @@ export async function HomeIndex({ locale }: { locale: Locale }) {
         <div className="index-reading">
           {stories[0] ? (
             <Link
+              prefetch={false}
               href={localePath(locale, "/fiction/")}
               className="index-fiction"
               aria-labelledby="index-fiction-title"
@@ -240,21 +303,6 @@ export async function HomeIndex({ locale }: { locale: Locale }) {
             </Link>
           ) : null}
         </div>
-        <details className="index-projects" id="work">
-          <summary>
-            {text.projects}
-            <span>{projects.length}</span>
-          </summary>
-          <ul>
-            {projects.map((project) => (
-              <li key={project.slug}>
-                <Link href={localePath(locale, `/work/${project.slug}/`)}>
-                  {localizedProjectCopy(locale, project).title}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </details>
       </div>
     </HomeScene>
   );

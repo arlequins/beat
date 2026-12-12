@@ -64,10 +64,10 @@ test("Gourmet errors offer a retry and clear the busy state", async ({
   const retryPending = new Promise<void>((resolve) => {
     finishRetry = resolve;
   });
-  let attempts = 0;
+  let retryStarted = false;
   await page.route("**/api/gourmet/entries?*", async (route) => {
-    attempts += 1;
-    if (attempts === 1) return route.abort();
+    // Strict Mode can cancel and replay the initial fetch before the retry button appears.
+    if (!retryStarted) return route.abort();
     await retryPending;
     return route.abort();
   });
@@ -77,6 +77,7 @@ test("Gourmet errors offer a retry and clear the busy state", async ({
     "기록을 불러오지 못했습니다.",
   );
   await expect(content).toHaveAttribute("aria-busy", "false");
+  retryStarted = true;
   await page.getByRole("button", { name: "다시 불러오기" }).click();
   await expect(content).toHaveAttribute("aria-busy", "true");
   await expect(content.getByRole("status")).toContainText(
