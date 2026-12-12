@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 
 import { KoreanWorkDetailPage } from "~/app/work/[slug]/page";
 import { LocalizedWorkDetail } from "~/components/blog/localized-pages";
-import { projects } from "~/lib/blog-data";
+import { canonicalWork, workSlugs } from "~/lib/blog-data";
 import { getProject } from "~/lib/github";
 import { isLocale, locales } from "~/lib/i18n";
 import { localizedProjectCopy } from "~/lib/project-content";
@@ -12,7 +12,7 @@ import { localizedAlternates } from "~/lib/seo";
 export const dynamicParams = false;
 export function generateStaticParams() {
   return locales.flatMap((locale) =>
-    projects.map((project) => ({ locale, slug: project.slug })),
+    workSlugs.map((slug) => ({ locale, slug })),
   );
 }
 export async function generateMetadata(props: {
@@ -23,7 +23,7 @@ export async function generateMetadata(props: {
   const project = await getProject(slug);
   const content = project ? localizedProjectCopy(locale, project) : undefined;
   return {
-    alternates: localizedAlternates(locale, `/work/${slug}/`),
+    alternates: localizedAlternates(locale, `/work/${canonicalWork(slug)}/`),
     description: content?.description,
     title: content?.title ?? "Work",
   };

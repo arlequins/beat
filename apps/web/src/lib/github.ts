@@ -1,4 +1,8 @@
-import { type PortfolioProject, projects } from "~/lib/blog-data";
+import {
+  canonicalWork,
+  type PortfolioProject,
+  projects,
+} from "~/lib/blog-data";
 
 type GitHubRepository = {
   description: string | null;
@@ -54,5 +58,7 @@ export async function getProjects() {
 }
 
 export async function getProject(slug: string) {
-  return (await getProjects()).find((project) => project.slug === slug);
+  return (await getProjects()).find(
+    (project) => project.slug === canonicalWork(slug),
+  );
 }

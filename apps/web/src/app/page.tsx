@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { HomeIndex } from "~/components/blog/home-index";
-import { localizedAlternates } from "~/lib/seo";
+import { portfolioMeta } from "~/lib/portfolio-meta";
 
-export const metadata: Metadata = { alternates: localizedAlternates("en") };
+export const metadata: Metadata = portfolioMeta("en");
 export function KoreanHome() {
   return <HomeIndex locale="ko" />;
 }

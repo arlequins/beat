@@ -1,193 +1,123 @@
 import { type PortfolioProject, projects } from "~/lib/blog-data";
 import type { Locale } from "~/lib/i18n";
-
-export type LocalizedProjectCopy = {
-  challenge: string;
-  description: string;
-  highlights: string[];
-  outcome: string;
-  role: string;
-  title: string;
-};
-
+export type LocalizedProjectCopy = Pick<
+  PortfolioProject,
+  "title" | "description" | "challenge" | "highlights" | "outcome" | "role"
+>;
 const copy: Record<
   Exclude<Locale, "ko">,
   Record<string, LocalizedProjectCopy>
 > = {
-  en: {
-    "beat-template": {
-      title: "Beat — Full-stack product template",
+  ja: {
+    beat: {
+      title: "Beat — 多言語ウェブサービス",
       description:
-        "A full-stack monorepo that makes it possible to start fast without discarding operational quality later.",
+        "日本語・韓国語・英語で記事を読めるサイトを開発し、公開ページと管理機能を分けて運用しています。",
       challenge:
-        "Repeated setup for infrastructure, authentication, and data slowed new products down. The challenge was to reduce that work without lowering the operational bar.",
+        "APIが停止しても記事を読めることと、管理画面で誤って更新したデータを復元できることが要件でした。",
       highlights: [
-        "Static Next.js site delivery",
-        "Hono + tRPC API",
-        "PostgreSQL migrations",
+        "Next.jsで記事を静的に生成し、GitHub Pagesで配信。",
+        "認証と書き込み処理はHonoとAWS Lambdaで実装。",
+        "S3のバージョニングを使い、復元処理を自動テストで検証。",
       ],
       outcome:
-        "A reusable foundation that can grow from a static portfolio into products with APIs and databases.",
-      role: "Architecture · Full-stack development",
+        "記事の閲覧はAPIの稼働状況に左右されません。管理機能だけを更新でき、データの復元手順も繰り返し検証できます。",
+      role: "フルスタック開発・運用",
     },
-    "agent-assisted-product-workflow": {
-      title: "Agent-assisted product workflow",
+    "line-ur-bot": {
+      title: "LINE UR — 空室通知ボット",
       description:
-        "An experiment in using an AI agent as a product-development partner with human review checkpoints.",
+        "東京・神奈川・千葉で気になるUR賃貸住宅に空きが出ると、LINEに通知するボットを作りました。",
       challenge:
-        "AI agents can produce code quickly, but the work still needs reviewable tasks, clear quality checks, and human decision points.",
+        "複数の団地を毎日チェックするのは手間です。同じ部屋の通知が何度も届くことや、不要な定期実行も避けたいと考えました。",
       highlights: [
-        "Task-scoped agent prompts",
-        "Build and type-check loop",
-        "Human review checkpoints",
+        "希望する団地と家賃の条件で候補を絞り込みます。",
+        "通知履歴を保存し、同じ物件の重複通知を抑えます。",
+        "定期実行は空室確認の1本に絞り、最安値の検索はLINEからのリクエスト時に実行します。",
       ],
       outcome:
-        "A repeatable workflow that keeps the reason for each change and its verification close to the code.",
-      role: "AI-assisted product development",
+        "条件に合う空室は通知で把握し、詳しく探したいときはLINEの中で家賃を比較できます。",
+      role: "サービス設計・バックエンド開発",
     },
-    "portfolio-as-a-product": {
-      title: "Portfolio as a product",
+    "beat-agent": {
+      title: "Beat Agent — 出典を追えるAIアシスタント",
       description:
-        "A static portfolio, MDX writing system, GitHub metadata, and GitHub Pages delivery designed as one developer experience.",
+        "回答を作った時点でどの版の資料を参照したのか、後からたどれる個人向けAIアシスタントです。",
       challenge:
-        "Repeated deployment setup and documentation made it hard to carry lessons from one personal project into the next.",
+        "資料が更新されると、最新版を見ても過去の回答の根拠を説明できないことがあります。",
       highlights: [
-        "MDX content workflow",
-        "GitHub metadata fallback",
-        "Static GitHub Pages delivery",
+        "確認済みの資料と記憶をバージョン単位で管理します。",
+        "評価に合格したバージョンだけを回答に使います。",
+        "回答の引用情報に、参照した知識のバージョンIDを記録します。",
       ],
       outcome:
-        "A workflow for turning project work into public case studies and technical notes, while keeping the portfolio maintainable.",
-      role: "Developer experience · Content system",
+        "資料の更新後も回答時の出典を確認できます。同じ利用者から処理中に別の依頼が届いた場合は、完了見込みを返します。",
+      role: "AIアプリ開発・データ設計",
     },
   },
-  ja: {
-    "beat-template": {
-      title: "Beat — フルスタック製品テンプレート",
+  en: {
+    beat: {
+      title: "Beat — Multilingual publishing",
       description:
-        "運用品質を保ちながら、製品開発を素早く始められるフルスタック・モノレポです。",
+        "I run a publishing site in Japanese, Korean and English, with separate delivery paths for readers and editors.",
       challenge:
-        "インフラ、認証、データの初期設定を繰り返す負担を減らしつつ、運用に必要な品質を保つことが課題でした。",
+        "Readers should be able to open articles during an API outage. Editors need a way to recover from an accidental change.",
       highlights: [
-        "Next.js による静的サイト配信",
-        "Hono + tRPC API",
-        "PostgreSQL のデータベース移行",
+        "I generate static articles with Next.js and serve them on GitHub Pages.",
+        "Hono on AWS Lambda handles authentication and writes.",
+        "I use versioned S3 objects and automated recovery tests.",
       ],
       outcome:
-        "静的ポートフォリオから API やデータベースを使う製品まで、段階的に拡張できる基盤を整えました。",
-      role: "アーキテクチャ · フルスタック開発",
+        "Articles load independently of the API. I can deploy the editor separately and test recovery before I need it.",
+      role: "Full-stack development and operations",
     },
-    "agent-assisted-product-workflow": {
-      title: "エージェント支援の製品開発ワークフロー",
+    "line-ur-bot": {
+      title: "LINE UR — Rental alerts",
       description:
-        "人によるレビューの節目を保ちながら、AI エージェントを製品開発の協働者として活用する取り組みです。",
+        "I built a LINE bot that watches selected UR rental properties in Tokyo, Kanagawa and Chiba.",
       challenge:
-        "AI エージェントは素早くコードを作れますが、レビュー可能なタスク、品質確認、判断の節目を明確にする必要があります。",
+        "Checking multiple listings each day took time. I wanted timely alerts without repeated messages or unnecessary scheduled jobs.",
       highlights: [
-        "タスク単位のエージェント指示",
-        "ビルドと型チェックの反復",
-        "人によるレビューの節目",
+        "I filter vacancies by property and rent preferences.",
+        "I store notification history to suppress duplicate alerts.",
+        "One scheduled job monitors vacancies. Price comparisons run on demand.",
       ],
       outcome:
-        "変更の理由と検証結果をコードの近くに残す、再現可能な開発の流れを整えました。",
-      role: "AI 支援による製品開発",
+        "I get matching vacancies in LINE and can compare rents in the same conversation.",
+      role: "Product design and backend development",
     },
-    "portfolio-as-a-product": {
-      title: "プロダクトとしてのポートフォリオ",
+    "beat-agent": {
+      title: "Beat Agent — Traceable AI answers",
       description:
-        "静的ポートフォリオ、MDX の執筆環境、GitHub メタデータ、GitHub Pages 配信を一つの開発体験として設計しました。",
+        "I built a personal assistant that records which version of a document informed each answer.",
       challenge:
-        "プロジェクトごとにデプロイ設定やドキュメントを繰り返し、個人開発の学びを次の仕事へつなげにくい課題がありました。",
+        "After a document changes, the latest copy may no longer explain an earlier answer.",
       highlights: [
-        "MDX コンテンツの執筆フロー",
-        "GitHub メタデータのフォールバック",
-        "GitHub Pages による静的配信",
+        "I group reviewed documents and memories into versioned releases.",
+        "Only releases that pass evaluation can serve answers.",
+        "Each citation stores the knowledge release ID used at answer time.",
       ],
       outcome:
-        "成果を公開できる事例や技術ノートへ継続的にまとめながら、保守しやすいポートフォリオを実現しました。",
-      role: "開発者体験 · コンテンツシステム",
+        "I can trace an answer to its original sources after updates. Overlapping requests from the same user receive an estimated completion time.",
+      role: "AI application and data design",
     },
   },
 };
-
 export function localizedProjectCopy(
   locale: Locale,
   project: PortfolioProject,
 ): LocalizedProjectCopy {
-  const authoredProject =
+  const authored =
     projects.find((item) => item.slug === project.slug) ?? project;
-  if (locale === "ko") {
-    return {
-      challenge: authoredProject.challenge,
-      description: authoredProject.description,
-      highlights:
-        authoredProject.slug === "beat-template"
-          ? [
-              "정적 Next.js 사이트 배포",
-              "Hono + tRPC API",
-              "PostgreSQL 데이터베이스 마이그레이션",
-            ]
-          : authoredProject.slug === "agent-assisted-product-workflow"
-            ? [
-                "작업 단위로 나눈 에이전트 지시",
-                "빌드와 타입 검사 반복",
-                "사람이 확인하는 검토 단계",
-              ]
-            : [
-                "MDX 콘텐츠 작성 흐름",
-                "GitHub 메타데이터 대체 경로",
-                "GitHub Pages 정적 배포",
-              ],
-      outcome: authoredProject.outcome,
-      role:
-        authoredProject.slug === "beat-template"
-          ? "아키텍처 · 풀스택 개발"
-          : authoredProject.slug === "agent-assisted-product-workflow"
-            ? "AI 협업 제품 개발"
-            : "개발자 경험 · 콘텐츠 시스템",
-      title:
-        authoredProject.slug === "beat-template"
-          ? "Beat — 풀스택 제품 템플릿"
-          : authoredProject.slug === "agent-assisted-product-workflow"
-            ? "AI 협업 제품 개발 워크플로"
-            : "제품으로서의 포트폴리오",
-    };
-  }
-
-  return (
-    copy[locale][authoredProject.slug] ?? {
-      challenge: authoredProject.challenge,
-      description: authoredProject.description,
-      highlights: authoredProject.highlights,
-      outcome: authoredProject.outcome,
-      role: authoredProject.role,
-      title: authoredProject.title,
-    }
-  );
+  return locale === "ko" ? authored : (copy[locale][project.slug] ?? authored);
 }
-
 export function projectPrimaryLink(project: PortfolioProject, locale: Locale) {
-  if (project.liveSite) {
-    return {
-      href: project.liveSite,
-      label:
-        locale === "ko"
-          ? "공개 사이트 보기"
-          : locale === "ja"
-            ? "公開サイトを見る"
-            : "Open live site",
-    };
-  }
-  if (project.repository) {
-    return {
-      href: project.repository,
-      label:
-        locale === "ko"
-          ? "GitHub 저장소 보기"
-          : locale === "ja"
-            ? "GitHub リポジトリを見る"
-            : "View GitHub repository",
-    };
-  }
-  return undefined;
+  return {
+    href: project.repository,
+    label: {
+      ko: "GitHub 저장소 보기",
+      ja: "GitHubで見る",
+      en: "View GitHub repository",
+    }[locale],
+  };
 }

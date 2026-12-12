@@ -7,6 +7,9 @@ const postSlugs = readdirSync("apps/web/content/posts")
   .map((file) => file.slice(0, -4))
   .sort();
 const workSlugs = [
+  "beat",
+  "beat-agent",
+  "line-ur-bot",
   "agent-assisted-product-workflow",
   "beat-template",
   "portfolio-as-a-product",

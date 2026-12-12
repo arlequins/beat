@@ -1,9 +1,14 @@
-# Beat
+# Beat · Multilingual publishing
 
-Arlequin's Korean-first portfolio, technical writing workflow, and
-administrator-only Beat entry point. Production serves the static frontend from
-GitHub Pages, with a Hono Lambda API and S3-primary identity and workflow
-state on AWS.
+[日本語](https://arlequins.github.io/beat/ja/) · [한국어](https://arlequins.github.io/beat/ko/) · [English](https://arlequins.github.io/beat/) · [Contact Wonho An](mailto:harlequin.beat@gmail.com)
+
+I built Beat to keep published articles readable while I update the tools behind them. Next.js exports articles to GitHub Pages. A separate Hono API on AWS Lambda handles authenticated writes to versioned S3 storage.
+
+### A short code tour
+
+- [Reader experience](apps/web/src/components/blog/home-index.tsx) — three languages, direct project links and an interactive Three.js sculpture.
+- [Recovery tests](apps/api/src/state-recovery.test.ts) — what happens when saved state needs to be restored.
+- [Browser checks](tests/e2e/home-index.test.ts) — navigation, accessibility and narrow screens.
 
 ## Stack
 

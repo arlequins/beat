@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { HomeIndex } from "~/components/blog/home-index";
 import { LocalizedPostFeed } from "~/components/blog/localized-post-feed";
+import { WorkLinks } from "~/components/blog/work-links";
 import { siteAssetPath } from "~/config/site";
 import { BeatPostAssistantCard } from "~/features/beat-handoff/ui/beat-chat-entry";
 import { getProject } from "~/lib/github";
@@ -267,6 +268,7 @@ export async function LocalizedWorkDetail(props: {
               <ArrowUpRight aria-hidden="true" className="size-4" />
             </a>
           ) : null}
+          <WorkLinks project={project} locale={props.locale} />
           <div className="mt-14 grid gap-10 border-t border-[var(--line)] pt-10 sm:grid-cols-3">
             <h2 className="brand-eyebrow text-[var(--accent-foreground)]">
               {labels.challenge}
