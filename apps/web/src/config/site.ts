@@ -2,7 +2,7 @@ import { DEFAULT_LOCALHOST_SITE_URL } from "@arlequins/env/public-defaults";
 
 export const siteConfig = {
   description:
-    "Wonho An · Full-stack engineer based in Tokyo and open to roles in Korea.",
+    "Wonho An · AI & product engineer based in Tokyo and open to roles in Korea.",
   collaborator: "Lumen",
   email: "harlequin.beat@gmail.com",
   intro: "사람이 방향을 정하고, 빛이 가능성을 드러냅니다.",
@@ -11,7 +11,7 @@ export const siteConfig = {
   },
   legalName: "Wonho An",
   name: "Arlequin",
-  role: "Full-stack engineer · TypeScript and AWS",
+  role: "AI & product engineer · TypeScript and AWS",
   shortName: "A×L",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? DEFAULT_LOCALHOST_SITE_URL,
 } as const;
