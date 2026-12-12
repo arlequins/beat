@@ -2,6 +2,13 @@
 
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.80.1](https://github.com/arlequins/beat/compare/beat-v1.80.0...beat-v1.80.1) (2026-12-12)
+
+
+### Bug Fixes
+
+* **security:** patch vulnerable build and telemetry dependencies and prevent secret logging ([#417](https://github.com/arlequins/beat/issues/417)) ([879043d](https://github.com/arlequins/beat/commit/879043d85f1482c8debf0b6526aaa74993b0e49d))
+
 ## [1.80.0](https://github.com/arlequins/beat/compare/beat-v1.79.0...beat-v1.80.0) (2026-12-12)
 
 
