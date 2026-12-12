@@ -2,6 +2,13 @@
 
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.79.0](https://github.com/arlequins/beat/compare/beat-v1.78.4...beat-v1.79.0) (2026-12-12)
+
+
+### Features
+
+* **web:** foreground portfolio work and patch workspace dependencies ([#409](https://github.com/arlequins/beat/issues/409)) ([db0c3d7](https://github.com/arlequins/beat/commit/db0c3d76d440e423d6bcdca75985fbacfb213bdd))
+
 ## [1.78.4](https://github.com/arlequins/beat/compare/beat-v1.78.3...beat-v1.78.4) (2026-11-09)
 
 
