@@ -115,13 +115,17 @@ export async function HomeIndex({ locale }: { locale: Locale }) {
             </p>
             <div className="index-featured-copy">
               <h2>
-                <Link href={localePath(locale, `/work/${projects[0].slug}/`)}>
+                <Link
+                  prefetch={false}
+                  href={localePath(locale, `/work/${projects[0].slug}/`)}
+                >
                   {featuredProject.title}
                 </Link>
               </h2>
               <p>{featuredProject.description}</p>
               <p className="portfolio-stack">{projects[0].stack.join(" · ")}</p>
               <Link
+                prefetch={false}
                 className="index-featured-action"
                 href={localePath(locale, `/work/${projects[0].slug}/`)}
               >
@@ -131,6 +135,7 @@ export async function HomeIndex({ locale }: { locale: Locale }) {
             </div>
             {projects[0].image ? (
               <Link
+                prefetch={false}
                 aria-label={featuredProject.title}
                 className="index-featured-media"
                 href={localePath(locale, `/work/${projects[0].slug}/`)}
@@ -154,7 +159,10 @@ export async function HomeIndex({ locale }: { locale: Locale }) {
           <ul>
             {projects.map((project) => (
               <li key={project.slug}>
-                <Link href={localePath(locale, `/work/${project.slug}/`)}>
+                <Link
+                  prefetch={false}
+                  href={localePath(locale, `/work/${project.slug}/`)}
+                >
                   {localizedProjectCopy(locale, project).title}
                 </Link>
               </li>
@@ -172,6 +180,7 @@ export async function HomeIndex({ locale }: { locale: Locale }) {
           }
         >
           <Link
+            prefetch={false}
             href={localePath(locale, "/posts/")}
             className="index-route index-route-writing"
           >
@@ -183,6 +192,7 @@ export async function HomeIndex({ locale }: { locale: Locale }) {
             <span className="index-route-detail">{posts.length}</span>
           </Link>
           <Link
+            prefetch={false}
             href={localePath(locale, "/gourmet/")}
             className="index-route index-route-gourmet"
           >
@@ -194,6 +204,7 @@ export async function HomeIndex({ locale }: { locale: Locale }) {
             <span className="index-route-detail">{text.meals}</span>
           </Link>
           <Link
+            prefetch={false}
             href={localePath(locale, "/fiction/")}
             className="index-route index-route-fiction"
           >
@@ -207,6 +218,7 @@ export async function HomeIndex({ locale }: { locale: Locale }) {
             </span>
           </Link>
           <Link
+            prefetch={false}
             href={localePath(locale, "/characters/")}
             className="index-route index-route-characters"
           >
@@ -221,12 +233,17 @@ export async function HomeIndex({ locale }: { locale: Locale }) {
         <section className="index-latest" aria-labelledby="index-latest">
           <div className="index-section-heading">
             <h2 id="index-latest">{text.latest}</h2>
-            <Link href={localePath(locale, "/posts/")}>{text.all}</Link>
+            <Link prefetch={false} href={localePath(locale, "/posts/")}>
+              {text.all}
+            </Link>
           </div>
           <ul className="index-notes">
             {posts.slice(0, 3).map((post) => (
               <li key={post.slug}>
-                <Link href={localePath(locale, `/posts/${post.slug}/`)}>
+                <Link
+                  prefetch={false}
+                  href={localePath(locale, `/posts/${post.slug}/`)}
+                >
                   <time dateTime={post.publishedAt}>
                     {post.publishedAt.slice(5).replace("-", ".")}
                   </time>
@@ -258,6 +275,7 @@ export async function HomeIndex({ locale }: { locale: Locale }) {
         <div className="index-reading">
           {stories[0] ? (
             <Link
+              prefetch={false}
               href={localePath(locale, "/fiction/")}
               className="index-fiction"
               aria-labelledby="index-fiction-title"

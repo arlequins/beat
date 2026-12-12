@@ -3694,8 +3694,8 @@
   .portfolio-knot {
     position: absolute;
     top: -12px;
-    right: 0;
-    width: 78px;
+    right: 48px;
+    width: 72px;
     pointer-events: none;
   }
   .portfolio-author {
