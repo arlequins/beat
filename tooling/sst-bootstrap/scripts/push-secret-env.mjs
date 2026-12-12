@@ -31,7 +31,8 @@ Options:
   --secret-name <prefix>    Middle path, e.g. environments
   --env-target <root|web|…> Last SM segment + default .env path (root → repo .env; else apps/<name>/.env)
   --stage <STAGE>           Path prefix (leading segment), e.g. offline → offline/environments/root
-  --region, --profile, --dry-run
+  --region, --profile
+  --dry-run                 Validate local inputs without contacting AWS or printing secrets
 
 Environment:
   SECRET_NAME          Same as --secret-name (or full ARN)
@@ -59,22 +60,22 @@ async function main() {
   let defaultEnvPath;
   try {
     defaultEnvPath = resolveDefaultEnvPath(resolveEnvTargetCli(args));
-  } catch (e) {
-    console.error("push:", e.message ?? e);
+  } catch {
+    console.error("push: check the environment target and input file format.");
     process.exit(1);
   }
 
   const filePath = args.file ? resolveEnvFilePath(args.file) : defaultEnvPath;
   if (!existsSync(filePath)) {
-    console.error(`push: file not found: ${filePath}`);
+    console.error("push: input file not found.");
     process.exit(1);
   }
 
   let secretString;
   try {
     secretString = fileToSecretString(filePath);
-  } catch (e) {
-    console.error("push:", e.message ?? e);
+  } catch {
+    console.error("push: check the environment target and input file format.");
     process.exit(1);
   }
 
@@ -84,8 +85,7 @@ async function main() {
     resolveEnvTargetCli(args),
   );
   if (args.dryRun) {
-    console.log(`SecretId: ${secretId}`);
-    console.log(secretString);
+    console.log("Dry run: input validated. No secret uploaded.");
     return;
   }
 
@@ -99,14 +99,16 @@ async function main() {
 
   try {
     await putSecret(client, secretId, secretString);
-  } catch (e) {
-    console.error("CreateSecret/UpdateSecret failed:", e.message ?? e);
+  } catch {
+    console.error("CreateSecret/UpdateSecret failed.");
     process.exit(1);
   }
-  console.log(`Updated Secrets Manager secret: ${secretId}`);
+  console.log("Updated Secrets Manager secret.");
 }
 
-main().catch((e) => {
-  console.error(e);
+main().catch(() => {
+  console.error(
+    "Secret operation failed. Check local configuration and permissions.",
+  );
   process.exit(1);
 });

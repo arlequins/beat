@@ -27,7 +27,8 @@ Options:
   --stage <STAGE>                 Path prefix (leading segment), e.g. offline → offline/environments/root
   --out <path>              Write to this file (repo-root relative or absolute)
   --env-file <path>         Same as --out (same flag name as push --file)
-  --region, --profile, --dry-run
+  --region, --profile
+  --dry-run                 Validate local inputs without contacting AWS or printing secrets
 
 Environment:
   SECRET_NAME (legacy: SSM_ENV_PATH)   Same as --secret-name prefix or full ARN
@@ -61,9 +62,16 @@ async function main() {
   try {
     outFile =
       resolveEnvFilePath(args.outFile) ?? resolveDefaultEnvPath(envTarget);
-  } catch (e) {
-    console.error("pull:", e.message ?? e);
+  } catch {
+    console.error("pull: invalid output path or environment target.");
     process.exit(1);
+  }
+
+  if (args.dryRun) {
+    console.log(
+      "Dry run: local options validated. No secret fetched or written.",
+    );
+    return;
   }
 
   applyProfile(
@@ -77,27 +85,25 @@ async function main() {
   let fromRemote;
   try {
     fromRemote = await fetchSecret(client, secretId);
-  } catch (e) {
-    console.error("GetSecretValue failed:", e.message ?? e);
+  } catch {
+    console.error("GetSecretValue failed.");
     process.exit(1);
   }
 
   if (Object.keys(fromRemote).length === 0) {
-    console.warn(`No keys parsed from secret: ${secretId}`);
+    console.warn("The secret contained no keys.");
   }
 
-  const body = serializeEnv(fromRemote);
-  if (args.dryRun) {
-    console.log(body);
-    return;
-  }
-  writeFileSync(outFile, body, "utf8");
-  console.log(
-    `Wrote ${Object.keys(fromRemote).length} key(s) from ${secretId} into ${outFile} (replaced file).`,
-  );
+  writeFileSync(outFile, serializeEnv(fromRemote), {
+    encoding: "utf8",
+    mode: 0o600,
+  });
+  console.log("Environment file written.");
 }
 
-main().catch((e) => {
-  console.error(e);
+main().catch(() => {
+  console.error(
+    "Secret operation failed. Check local configuration and permissions.",
+  );
   process.exit(1);
 });
