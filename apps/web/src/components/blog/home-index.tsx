@@ -8,7 +8,8 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import { HomeScene } from "~/components/blog/home-scene";
-import { siteAssetPath } from "~/config/site";
+import { PortfolioKnot } from "~/components/blog/portfolio-knot";
+import { siteAssetPath, siteConfig } from "~/config/site";
 import { projects } from "~/lib/blog-data";
 import { getStories } from "~/lib/fiction";
 import { getNovelCollections } from "~/lib/fiction-catalog";
@@ -72,10 +73,94 @@ export async function HomeIndex({ locale }: { locale: Locale }) {
   return (
     <HomeScene>
       <div className="home-index">
-        <h1 className="index-signature">
-          Arlequin <span>×</span> Lumen
-        </h1>
-        <p className="index-role">{text.role}</p>
+        <header className="portfolio-intro">
+          <div>
+            <p className="portfolio-author">
+              Wonho An <span>/</span> Arlequin
+            </p>
+            <h1 className="index-signature">
+              {locale === "ko"
+                ? "웹 제품을 설계하고 직접 운영합니다."
+                : locale === "ja"
+                  ? "ウェブサービスを設計し、運用しています。"
+                  : "I build and run web products."}
+            </h1>
+            <p className="index-role">{text.role}</p>
+            <div className="portfolio-links">
+              <a href="#index-featured-title">
+                {text.featuredWork}
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
+              <a href={siteConfig.links.github}>
+                GitHub <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
+              <a href={`mailto:${siteConfig.email}`}>
+                {locale === "ko"
+                  ? "이메일"
+                  : locale === "ja"
+                    ? "メール"
+                    : "Email"}
+              </a>
+            </div>
+          </div>
+          <PortfolioKnot />
+        </header>
+        {projects[0] && featuredProject ? (
+          <section
+            aria-labelledby="index-featured-title"
+            className="index-featured"
+          >
+            <p className="brand-eyebrow" id="index-featured-title">
+              {text.featuredWork}
+            </p>
+            <div className="index-featured-copy">
+              <h2>
+                <Link href={localePath(locale, `/work/${projects[0].slug}/`)}>
+                  {featuredProject.title}
+                </Link>
+              </h2>
+              <p>{featuredProject.description}</p>
+              <p className="portfolio-stack">{projects[0].stack.join(" · ")}</p>
+              <Link
+                className="index-featured-action"
+                href={localePath(locale, `/work/${projects[0].slug}/`)}
+              >
+                {text.viewProject}
+                <ArrowUpRight aria-hidden="true" size={16} />
+              </Link>
+            </div>
+            {projects[0].image ? (
+              <Link
+                aria-label={featuredProject.title}
+                className="index-featured-media"
+                href={localePath(locale, `/work/${projects[0].slug}/`)}
+              >
+                <Image
+                  alt=""
+                  className="object-cover"
+                  fill
+                  sizes="(max-width: 767px) 0px, 35vw"
+                  src={siteAssetPath(projects[0].image)}
+                />
+              </Link>
+            ) : null}
+          </section>
+        ) : null}
+        <details className="index-projects" id="work">
+          <summary>
+            {text.projects}
+            <span>{projects.length}</span>
+          </summary>
+          <ul>
+            {projects.map((project) => (
+              <li key={project.slug}>
+                <Link href={localePath(locale, `/work/${project.slug}/`)}>
+                  {localizedProjectCopy(locale, project).title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </details>
         <nav
           className="index-destinations"
           aria-label={
@@ -133,46 +218,6 @@ export async function HomeIndex({ locale }: { locale: Locale }) {
             <span className="index-route-detail">{text.meetCharacters}</span>
           </Link>
         </nav>
-        {projects[0] && featuredProject ? (
-          <section
-            aria-labelledby="index-featured-title"
-            className="index-featured"
-          >
-            <p className="brand-eyebrow" id="index-featured-title">
-              {text.featuredWork}
-            </p>
-            <div className="index-featured-copy">
-              <h2>
-                <Link href={localePath(locale, `/work/${projects[0].slug}/`)}>
-                  {featuredProject.title}
-                </Link>
-              </h2>
-              <p>{featuredProject.description}</p>
-              <Link
-                className="index-featured-action"
-                href={localePath(locale, `/work/${projects[0].slug}/`)}
-              >
-                {text.viewProject}
-                <ArrowUpRight aria-hidden="true" size={16} />
-              </Link>
-            </div>
-            {projects[0].image ? (
-              <Link
-                aria-label={featuredProject.title}
-                className="index-featured-media"
-                href={localePath(locale, `/work/${projects[0].slug}/`)}
-              >
-                <Image
-                  alt=""
-                  className="object-cover"
-                  fill
-                  sizes="(max-width: 767px) 0px, 35vw"
-                  src={siteAssetPath(projects[0].image)}
-                />
-              </Link>
-            ) : null}
-          </section>
-        ) : null}
         <section className="index-latest" aria-labelledby="index-latest">
           <div className="index-section-heading">
             <h2 id="index-latest">{text.latest}</h2>
@@ -240,21 +285,6 @@ export async function HomeIndex({ locale }: { locale: Locale }) {
             </Link>
           ) : null}
         </div>
-        <details className="index-projects" id="work">
-          <summary>
-            {text.projects}
-            <span>{projects.length}</span>
-          </summary>
-          <ul>
-            {projects.map((project) => (
-              <li key={project.slug}>
-                <Link href={localePath(locale, `/work/${project.slug}/`)}>
-                  {localizedProjectCopy(locale, project).title}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </details>
       </div>
     </HomeScene>
   );
