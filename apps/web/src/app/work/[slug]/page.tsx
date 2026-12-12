@@ -3,10 +3,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-
 import { LocalizedWorkDetail } from "~/components/blog/localized-pages";
+import { WorkLinks } from "~/components/blog/work-links";
 import { siteAssetPath } from "~/config/site";
-import { projects } from "~/lib/blog-data";
+import { canonicalWork, workSlugs } from "~/lib/blog-data";
 import { getProject } from "~/lib/github";
 import { localePath } from "~/lib/i18n";
 import {
@@ -18,7 +18,7 @@ import { localizedAlternates } from "~/lib/seo";
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return projects.map((project) => ({ slug: project.slug }));
+  return workSlugs.map((slug) => ({ slug }));
 }
 
 export async function generateMetadata(props: {
@@ -28,7 +28,7 @@ export async function generateMetadata(props: {
   const project = await getProject(slug);
   const content = project ? localizedProjectCopy("en", project) : undefined;
   return {
-    alternates: localizedAlternates("en", `/work/${slug}/`),
+    alternates: localizedAlternates("en", `/work/${canonicalWork(slug)}/`),
     description: content?.description ?? project?.description,
     title: content?.title ?? "Work",
   };
@@ -87,6 +87,7 @@ export async function KoreanWorkDetailPage(props: {
               <ArrowUpRight aria-hidden="true" className="size-4" />
             </a>
           ) : null}
+          <WorkLinks project={project} locale={"ko"} />
           <div className="mt-16 grid gap-10 border-t border-[var(--line)] pt-10 sm:grid-cols-3">
             <h2 className="brand-eyebrow text-[var(--accent-foreground)]">
               도전 과제

@@ -3680,6 +3680,7 @@
   font-weight: 600;
 }
 .home-scene #work {
+  scroll-margin-top: 3rem;
   margin: 0 0 24px;
 }
 #index-featured-title {
@@ -3704,5 +3705,126 @@
   }
   .portfolio-links {
     gap: 0.8rem;
+  }
+}
+.career-languages {
+  display: flex;
+  gap: 1.3rem;
+  align-items: center;
+  font-size: 0.85rem;
+  margin-bottom: 1.5rem;
+}
+.career-languages a {
+  padding-block: 8px;
+  text-decoration: none;
+  color: var(--ink);
+}
+.career-languages a[aria-current],
+.career-languages a:hover {
+  box-shadow: inset 0 -2px var(--coral);
+  font-weight: 700;
+}
+.career-open {
+  margin: 0 0 1.3rem;
+  font-size: 0.96rem;
+  font-weight: 650;
+  line-height: 1.7;
+  word-break: normal;
+  text-wrap: pretty;
+}
+.home-scene .portfolio-intro .index-role {
+  max-width: 52ch;
+  color: var(--ink);
+  line-height: 1.8;
+  margin-bottom: 0.9rem;
+  text-wrap: pretty;
+}
+.home-scene .portfolio-intro .index-signature {
+  max-width: 16ch;
+  font-size: clamp(2.1rem, 4.8vw, 4rem);
+  word-break: normal;
+  line-height: 1.15;
+}
+.portfolio-intro:lang(ko) .index-signature {
+  word-break: keep-all;
+}
+
+#work .index-featured {
+  margin-bottom: 16px;
+}
+.career-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.career-card {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  padding: 1.45rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 4px 18px 4px 4px;
+  text-decoration: none;
+  color: var(--ink);
+  transition: border-color 0.2s;
+}
+.career-card:hover,
+.career-card:focus-visible {
+  border-color: var(--ink);
+}
+.career-number,
+.career-lab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+.career-number {
+  width: 100%;
+  font:
+    600 0.75rem ui-monospace,
+    monospace;
+  letter-spacing: 0.08em;
+}
+.career-card h2 {
+  font-size: 1.22rem;
+  line-height: 1.4;
+  margin: 1rem 0 0.5rem;
+  text-wrap: balance;
+}
+.career-card p {
+  margin: 0 0 1.2rem;
+  line-height: 1.8;
+  font-size: 0.94rem;
+}
+.career-card strong {
+  margin-top: auto;
+  font-size: 0.8rem;
+}
+.career-lab {
+  width: fit-content;
+  max-width: 100%;
+  padding-block: 1.25rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-underline-offset: 4px;
+  text-decoration: underline;
+}
+@media (max-width: 680px) {
+  .career-pair {
+    grid-template-columns: 1fr;
+  }
+  .portfolio-knot {
+    right: 0;
+  }
+  .career-languages {
+    margin-bottom: 1rem;
+  }
+  .portfolio-links a {
+    font-size: 0.83rem;
+  }
+  .home-scene .portfolio-intro .index-signature {
+    font-size: clamp(1.9rem, 8vw, 2.5rem);
   }
 }

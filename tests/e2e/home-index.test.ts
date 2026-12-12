@@ -23,7 +23,7 @@ for (const locale of ["ko", "en", "ja"]) {
     }
     await expect(page.locator(".index-featured h2 a")).toHaveAttribute(
       "href",
-      `${prefix}/work/beat-template/`,
+      `${prefix}/work/beat/`,
     );
     const destinations = page.locator(".index-destinations");
     await expect(destinations.getByRole("link")).toHaveCount(4);
@@ -67,9 +67,16 @@ for (const locale of ["ko", "en", "ja"]) {
     ).toHaveText(languageLabel);
     await page.keyboard.press("Escape");
     await expect(menu).toBeHidden();
-    await page.locator("#work summary").click();
-    await expect(page.locator("#work ul a")).toHaveCount(3);
-    await expect(page.locator("#work ul a").first()).toBeVisible();
+    await expect(page.locator(".career-languages a")).toHaveCount(3);
+    await expect(page.locator(".portfolio-links a").first()).toHaveAttribute(
+      "href",
+      /^mailto:/,
+    );
+    for (const slug of ["line-ur-bot", "beat-agent"]) {
+      await expect(
+        page.locator(`#work a[href="${prefix}/work/${slug}/"]`),
+      ).toBeVisible();
+    }
     expect(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= window.innerWidth,

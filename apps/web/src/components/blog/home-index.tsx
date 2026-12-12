@@ -28,7 +28,12 @@ const labels = {
     projects: "프로젝트",
     all: "전체",
     korean: "한국어",
-    role: "소프트웨어 엔지니어 · AI 협업 제품 개발",
+    role: "도쿄에서 일하는 풀스택 엔지니어",
+    pitch:
+      "TypeScript와 AWS로 웹 서비스를 만들고 운영합니다. 매일 확인하던 임대주택 공실은 LINE 알림으로, AI 답변의 근거는 버전별로 추적할 수 있게 만들었습니다.",
+    open: "도쿄와 한국에서 풀스택·백엔드 개발 포지션을 찾고 있습니다.",
+    contact: "채용 문의",
+    lab: "AI 답변 평가 코드 보기",
     featuredWork: "대표 프로젝트",
     viewProject: "사례 보기",
     meetCharacters: "사람과 AI 협업자 소개",
@@ -42,7 +47,12 @@ const labels = {
     projects: "Projects",
     all: "All",
     korean: "Korean",
-    role: "Software engineer · AI-native product builder",
+    role: "Full-stack engineer",
+    pitch:
+      "I build and run web products with TypeScript and AWS. My projects range from rental alerts on LINE to AI answers you can trace back to a document version.",
+    open: "Open to full-stack and backend roles in Tokyo and Korea.",
+    contact: "Get in touch",
+    lab: "Explore the AI answer evaluation code",
     featuredWork: "Featured work",
     viewProject: "View case study",
     meetCharacters: "About Arlequin & Lumen",
@@ -56,9 +66,14 @@ const labels = {
     projects: "プロジェクト",
     all: "すべて",
     korean: "韓国語",
-    role: "ソフトウェアエンジニア · AI 協働プロダクト開発",
-    featuredWork: "注力したプロジェクト",
-    viewProject: "事例を見る",
+    role: "フルスタックエンジニア",
+    pitch:
+      "TypeScriptとAWSを軸に、設計から運用まで担当しています。首都圏のUR賃貸の空室をLINEに届けるボットや、回答の出典をたどれるAIアシスタントを開発しました。",
+    open: "東京を中心に、韓国でもフルスタック・バックエンドの仕事を探しています。",
+    contact: "採用のご相談",
+    lab: "技術資料 · AIの回答を評価するコードを見る",
+    featuredWork: "主な開発実績",
+    viewProject: "設計と実装を見る",
     meetCharacters: "人と AI の協働者について",
   },
 };
@@ -73,102 +88,123 @@ export async function HomeIndex({ locale }: { locale: Locale }) {
   return (
     <HomeScene>
       <div className="home-index">
+        <nav
+          className="career-languages"
+          aria-label={{ ja: "言語", ko: "언어", en: "Language" }[locale]}
+        >
+          {(["ja", "ko", "en"] as const).map((lang) => (
+            <Link
+              key={lang}
+              prefetch={false}
+              href={localePath(lang)}
+              hrefLang={lang}
+              lang={lang}
+              aria-current={lang === locale ? "page" : undefined}
+            >
+              {{ ja: "日本語", ko: "한국어", en: "English" }[lang]}
+            </Link>
+          ))}
+        </nav>
         <header className="portfolio-intro">
           <div>
             <p className="portfolio-author">
-              Wonho An <span>/</span> Arlequin
+              Wonho An <span>/</span> Tokyo
             </p>
-            <h1 className="index-signature">
-              {locale === "ko"
-                ? "웹 제품을 설계하고 직접 운영합니다."
-                : locale === "ja"
-                  ? "ウェブサービスを設計し、運用しています。"
-                  : "I build and run web products."}
-            </h1>
-            <p className="index-role">{text.role}</p>
+            <h1 className="index-signature">{text.role}</h1>
+            <p className="index-role">{text.pitch}</p>
+            <p className="career-open">{text.open}</p>
             <div className="portfolio-links">
-              <a href="#index-featured-title">
-                {text.featuredWork}
+              <a href={`mailto:${siteConfig.email}`}>
+                {text.contact}
                 <ArrowUpRight size={16} aria-hidden="true" />
               </a>
+              <a href="#work">{text.featuredWork}</a>
               <a href={siteConfig.links.github}>
                 GitHub <ArrowUpRight size={16} aria-hidden="true" />
-              </a>
-              <a href={`mailto:${siteConfig.email}`}>
-                {locale === "ko"
-                  ? "이메일"
-                  : locale === "ja"
-                    ? "メール"
-                    : "Email"}
               </a>
             </div>
           </div>
           <PortfolioKnot />
         </header>
-        {projects[0] && featuredProject ? (
-          <section
-            aria-labelledby="index-featured-title"
-            className="index-featured"
-          >
-            <p className="brand-eyebrow" id="index-featured-title">
-              {text.featuredWork}
-            </p>
-            <div className="index-featured-copy">
-              <h2>
+        <section id="work" aria-labelledby="index-featured-title">
+          {" "}
+          {projects[0] && featuredProject ? (
+            <section
+              aria-labelledby="index-featured-title"
+              className="index-featured"
+            >
+              <p className="brand-eyebrow" id="index-featured-title">
+                {text.featuredWork}
+              </p>
+              <div className="index-featured-copy">
+                <h2>
+                  <Link
+                    prefetch={false}
+                    href={localePath(locale, `/work/${projects[0].slug}/`)}
+                  >
+                    {featuredProject.title}
+                  </Link>
+                </h2>
+                <p>{featuredProject.description}</p>
+                <p className="portfolio-stack">
+                  {projects[0].stack.join(" · ")}
+                </p>
                 <Link
                   prefetch={false}
+                  className="index-featured-action"
                   href={localePath(locale, `/work/${projects[0].slug}/`)}
                 >
-                  {featuredProject.title}
+                  {text.viewProject}
+                  <ArrowUpRight aria-hidden="true" size={16} />
                 </Link>
-              </h2>
-              <p>{featuredProject.description}</p>
-              <p className="portfolio-stack">{projects[0].stack.join(" · ")}</p>
-              <Link
-                prefetch={false}
-                className="index-featured-action"
-                href={localePath(locale, `/work/${projects[0].slug}/`)}
-              >
-                {text.viewProject}
-                <ArrowUpRight aria-hidden="true" size={16} />
-              </Link>
-            </div>
-            {projects[0].image ? (
-              <Link
-                prefetch={false}
-                aria-label={featuredProject.title}
-                className="index-featured-media"
-                href={localePath(locale, `/work/${projects[0].slug}/`)}
-              >
-                <Image
-                  alt=""
-                  className="object-cover"
-                  fill
-                  sizes="(max-width: 767px) 0px, 35vw"
-                  src={siteAssetPath(projects[0].image)}
-                />
-              </Link>
-            ) : null}
-          </section>
-        ) : null}
-        <details className="index-projects" id="work">
-          <summary>
-            {text.projects}
-            <span>{projects.length}</span>
-          </summary>
-          <ul>
-            {projects.map((project) => (
-              <li key={project.slug}>
+              </div>
+              {projects[0].image ? (
                 <Link
                   prefetch={false}
-                  href={localePath(locale, `/work/${project.slug}/`)}
+                  aria-label={featuredProject.title}
+                  className="index-featured-media"
+                  href={localePath(locale, `/work/${projects[0].slug}/`)}
                 >
-                  {localizedProjectCopy(locale, project).title}
+                  <Image
+                    alt=""
+                    className="object-cover"
+                    fill
+                    sizes="(max-width: 767px) 0px, 35vw"
+                    src={siteAssetPath(projects[0].image)}
+                  />
                 </Link>
-              </li>
-            ))}
-          </ul>
-        </details>
+              ) : null}
+            </section>
+          ) : null}
+          <div className="career-pair">
+            {projects.slice(1).map((p, i) => {
+              const work = localizedProjectCopy(locale, p);
+              return (
+                <Link
+                  key={p.slug}
+                  href={localePath(locale, `/work/${p.slug}/`)}
+                  prefetch={false}
+                  className="career-card"
+                >
+                  <span className="career-number">
+                    0{i + 2} / {i === 0 ? "AUTOMATION" : "APPLIED AI"}{" "}
+                    <ArrowUpRight aria-hidden="true" size={19} />
+                  </span>
+                  <h2>{work.title}</h2>
+                  <p>{work.description}</p>
+                  <strong>{p.stack.join(" · ")}</strong>
+                </Link>
+              );
+            })}
+          </div>
+          <a
+            className="career-lab"
+            href="https://github.com/arlequins/template-knowledge-agent/blob/main/apps/indexer/src/evaluate-pilot-answers.ts"
+          >
+            {text.lab}
+            <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
+        </section>{" "}
         <nav
           className="index-destinations"
           aria-label={

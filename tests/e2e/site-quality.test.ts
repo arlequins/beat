@@ -115,6 +115,11 @@ test("project case studies show their outcome and a real primary destination", a
     page.getByRole("link", { name: "View GitHub repository" }),
   ).toHaveAttribute("href", "https://github.com/arlequins/beat-agent");
 
+  await page.goto("/ja/work/line-ur-bot/");
+  await expect(page.getByRole("link", { name: "実装を見る" })).toHaveAttribute(
+    "href",
+    /line-ur-bot.+monitor-rentals.ts$/,
+  );
   await page.goto("/work/portfolio-as-a-product/");
   await expect(
     page.getByRole("link", { name: "Open live site" }),
@@ -125,7 +130,7 @@ test("Korean project artwork and return link keep the GitHub Pages locale path",
   page,
 }) => {
   await page.goto("/ko/work/beat-template/");
-  const cover = page.getByRole("img", { name: "Beat — 풀스택 제품 템플릿" });
+  const cover = page.getByRole("img", { name: "Beat — 다국어 웹 서비스" });
   await expect(cover).toBeVisible();
   await expect
     .poll(() => cover.evaluate((image: HTMLImageElement) => image.naturalWidth))
