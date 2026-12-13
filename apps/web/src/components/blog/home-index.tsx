@@ -30,11 +30,11 @@ const labels = {
     korean: "한국어",
     role: "AI 에이전트와 웹 제품을 만드는 엔지니어",
     pitch:
-      "개인 프로젝트를 혼자 설계하고 구현해 AWS에 배포·운영합니다. AI 답변이 참조한 문서 버전을 추적하고, 같은 질문으로 답변과 인용 근거를 반복 검증하는 평가 하네스를 만들었습니다.",
+      "한국과 일본에서 개발자로 일했고 테크 리드 경험이 있습니다. 개인 프로젝트는 기획부터 AWS 운영까지 혼자 맡습니다. AI 답변이 참조한 문서 버전을 추적하고, 같은 질문으로 답변과 인용 근거를 반복 검증하는 평가 하네스를 만들었습니다.",
     open: "도쿄와 한국에서 AI 에이전트 개발, 개발 생산성 개선, 풀스택·테크 리드 제안을 받습니다.",
     contact: "채용 문의",
     lab: "AI 답변 평가 코드 보기",
-    featuredWork: "대표 프로젝트",
+    featuredWork: "개인 프로젝트",
     viewProject: "사례 보기",
     meetCharacters: "사람과 AI 협업자 소개",
   },
@@ -49,11 +49,11 @@ const labels = {
     korean: "Korean",
     role: "AI & product engineer",
     pitch:
-      "I take products from idea to production on AWS independently. I built an AI assistant that tracks source versions and an evaluation harness that checks answers and citations against a repeatable test set.",
+      "I am a former tech lead with engineering experience in Japan and Korea. I build personal projects independently, from prototype to production on AWS. I built an AI assistant that tracks source versions and an evaluation harness that checks answers and citations against a repeatable test set.",
     open: "Open to applied AI, developer tooling, full-stack and tech lead roles in Tokyo and Korea.",
     contact: "Get in touch",
     lab: "Explore the AI answer evaluation code",
-    featuredWork: "Featured work",
+    featuredWork: "Personal projects",
     viewProject: "View case study",
     meetCharacters: "About Arlequin & Lumen",
   },
@@ -68,11 +68,11 @@ const labels = {
     korean: "韓国語",
     role: "AI・プロダクトエンジニア",
     pitch:
-      "個人開発では企画から実装、AWSへのデプロイ、運用まで一人で担当しています。回答の出典を版ごとに追えるAIアシスタントや、同じ質問で回答と引用を繰り返し検証する評価ハーネスを作りました。",
+      "日本と韓国で開発経験を積み、テックリードも務めました。個人開発では企画からAWSでの運用まで一人で手がけています。回答の出典を版ごとに追えるAIアシスタントや、同じ質問で回答と引用を繰り返し検証する評価ハーネスを作りました。",
     open: "東京を中心に、AIエージェント開発、開発生産性向上、フルスタック、テックリードの仕事を探しています。韓国勤務も可能です。",
     contact: "採用のご相談",
     lab: "技術資料 · AIの回答を評価するコードを見る",
-    featuredWork: "主な開発実績",
+    featuredWork: "個人プロジェクト",
     viewProject: "設計と実装を見る",
     meetCharacters: "人と AI の協働者について",
   },
@@ -119,6 +119,11 @@ export async function HomeIndex({ locale }: { locale: Locale }) {
                 <ArrowUpRight size={16} aria-hidden="true" />
               </a>
               <a href="#work">{text.featuredWork}</a>
+              <a
+                href={`https://www.linkedin.com/in/wonho-an-6432251a/${{ ja: "?locale=ja-JP", ko: "?locale=ko-KR", en: "" }[locale]}`}
+              >
+                LinkedIn <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
               <a href={siteConfig.links.github}>
                 GitHub <ArrowUpRight size={16} aria-hidden="true" />
               </a>
