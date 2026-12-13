@@ -1,4 +1,5 @@
 import {
+  ListObjectsV2Command,
   ListObjectVersionsCommand,
   PutObjectCommand,
   type S3Client,
@@ -155,5 +156,46 @@ describe("Beat production reconciliation", () => {
       newEvidence: 0,
     });
     expect(adminPages).toBe(2);
+  });
+  it("skips a recorded version on a later ledger page without reading any payloads", async () => {
+    let key: string | undefined;
+    let writes = 0;
+    const send = vi.fn(async (command: unknown) => {
+      if (command instanceof ListObjectVersionsCommand) {
+        return command.input.Prefix === "v1/admins/"
+          ? {
+              Versions: [
+                {
+                  Key: "v1/admins/a",
+                  VersionId: "1",
+                  LastModified: new Date(0),
+                },
+              ],
+            }
+          : {};
+      }
+      if (command instanceof ListObjectsV2Command) {
+        expect(command.input.Bucket).toBe("beat-ledger");
+        expect(command.input.Prefix).toBe("v1/events/system/");
+        if (!command.input.ContinuationToken)
+          return { IsTruncated: true, NextContinuationToken: "second" };
+        return { Contents: [{ Key: key, Size: 200 }] };
+      }
+      if (command instanceof PutObjectCommand) {
+        writes++;
+        key = command.input.Key;
+        expect(command.input.IfNoneMatch).toBe("*");
+        return {};
+      }
+      throw new Error("unexpected command");
+    });
+    const { reconcileStateVersionAudit } = await loadReconciliation();
+    const client = { send } as unknown as S3Client;
+    expect((await reconcileStateVersionAudit(client)).newEvidence).toBe(1);
+    expect((await reconcileStateVersionAudit(client)).existingEvidence).toBe(1);
+    expect(writes).toBe(1);
+    expect(
+      send.mock.calls.filter(([c]) => c instanceof ListObjectsV2Command),
+    ).toHaveLength(4);
   });
 });

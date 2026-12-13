@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 
 import { serverEnv } from "@arlequins/env/server-env";
 import {
+  ListObjectsV2Command,
   ListObjectVersionsCommand,
   PutObjectCommand,
   S3Client,
@@ -82,6 +83,34 @@ function evidenceKey(value: VersionEvidence) {
   return `v1/events/system/${date}/state-version-${digest}.json`;
 }
 
+// Listing key names avoids repeatedly issuing a conditional PUT for each
+// historical version. Missing pages and concurrent writers always fall back
+// to the existing If-None-Match write, without reading any ledger bodies.
+async function listEvidenceKeys(client: S3Client, bucket: string) {
+  const keys = new Set<string>();
+  let token: string | undefined;
+  try {
+    for (let page = 0; page < 10; page++) {
+      const result = await client.send(
+        new ListObjectsV2Command({
+          Bucket: bucket,
+          Prefix: "v1/events/system/",
+          ContinuationToken: token,
+          MaxKeys: 1000,
+        }),
+      );
+      for (const entry of result.Contents ?? []) {
+        if (entry.Key && (entry.Size ?? 0) > 0) keys.add(entry.Key);
+      }
+      if (!result.IsTruncated || !result.NextContinuationToken) break;
+      token = result.NextContinuationToken;
+    }
+  } catch {
+    // A partial index is safe: any unseen key still gets a conditional PUT.
+  }
+  return keys;
+}
+
 async function writeEvidence(
   value: VersionEvidence,
   client: S3Client,
@@ -150,6 +179,7 @@ export async function reconcileStateVersionAudit(
     unexpectedDeleteMarkers: 0,
   };
 
+  const known = await listEvidenceKeys(client, auditConfig.ledgerBucket);
   for (const prefix of prefixes) {
     let keyMarker: string | undefined;
     let versionIdMarker: string | undefined;
@@ -195,6 +225,10 @@ export async function reconcileStateVersionAudit(
         summary.checked += 1;
         if (value.isDeleteMarker) summary.unexpectedDeleteMarkers += 1;
         try {
+          if (known.has(evidenceKey(value))) {
+            summary.existingEvidence++;
+            continue;
+          }
           await writeEvidence(value, client, auditConfig);
           summary.newEvidence += 1;
         } catch (error) {
