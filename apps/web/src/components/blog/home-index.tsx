@@ -30,8 +30,8 @@ const labels = {
     korean: "한국어",
     role: "AI 에이전트와 웹 제품을 만드는 엔지니어",
     pitch:
-      "한국과 일본에서 개발자로 일했고 테크 리드 경험이 있습니다. 개인 프로젝트는 기획부터 AWS 운영까지 혼자 맡습니다. AI 답변이 참조한 문서 버전을 추적하고, 같은 질문으로 답변과 인용 근거를 반복 검증하는 평가 하네스를 만들었습니다.",
-    open: "도쿄와 한국에서 AI 에이전트 개발, 개발 생산성 개선, 풀스택·테크 리드 제안을 받습니다.",
+      "한국에서 웹 개발을 시작해 2017년 일본으로 옮겼습니다. 개발팀 리더와 테크 리드를 거쳐 2025년부터 IDOM에서 개발하고 있습니다. 개인 프로젝트에서는 문서 버전을 추적하는 AI 비서와 답변의 인용 오류를 찾는 평가 하네스를 직접 설계하고 AWS에서 서비스를 운영합니다.",
+    open: "도쿄 또는 한국에서 AI 에이전트, LLM 평가, 개발 도구, 제품 개발과 테크 리드 직무를 찾습니다.",
     contact: "채용 문의",
     lab: "AI 답변 평가 코드 보기",
     featuredWork: "개인 프로젝트",
@@ -49,8 +49,8 @@ const labels = {
     korean: "Korean",
     role: "AI & product engineer",
     pitch:
-      "I am a former tech lead with engineering experience in Japan and Korea. I build personal projects independently, from prototype to production on AWS. I built an AI assistant that tracks source versions and an evaluation harness that checks answers and citations against a repeatable test set.",
-    open: "Open to applied AI, developer tooling, full-stack and tech lead roles in Tokyo and Korea.",
+      "I started building web software in Korea and moved to Japan in 2017. After leading a development team and working as a tech lead, I joined IDOM in 2025. My independent work includes an AI assistant that tracks document versions and an evaluation harness that flags missing or incorrect citations.",
+    open: "Open to roles in Tokyo or Korea in applied AI, LLM evaluation, developer tools, product engineering and technical leadership.",
     contact: "Get in touch",
     lab: "Explore the AI answer evaluation code",
     featuredWork: "Personal projects",
@@ -68,8 +68,8 @@ const labels = {
     korean: "韓国語",
     role: "AI・プロダクトエンジニア",
     pitch:
-      "日本と韓国で開発経験を積み、テックリードも務めました。個人開発では企画からAWSでの運用まで一人で手がけています。回答の出典を版ごとに追えるAIアシスタントや、同じ質問で回答と引用を繰り返し検証する評価ハーネスを作りました。",
-    open: "東京を中心に、AIエージェント開発、開発生産性向上、フルスタック、テックリードの仕事を探しています。韓国勤務も可能です。",
+      "韓国でWeb開発を始め、2017年に来日しました。開発チームリーダーとテックリードを経て、2025年からIDOMで開発に携わっています。個人では出典の版を記録するAIアシスタントや、引用の抜けや誤りを検出する評価基盤を開発し、AWSでサービスを運用しています。",
+    open: "東京・韓国のいずれでも勤務可能です。AIエージェント開発、LLM評価、開発者向けツール、プロダクト開発、テックリードのご相談を歓迎します。",
     contact: "採用のご相談",
     lab: "技術資料 · AIの回答を評価するコードを見る",
     featuredWork: "個人プロジェクト",
@@ -112,6 +112,9 @@ export async function HomeIndex({ locale }: { locale: Locale }) {
             </p>
             <h1 className="index-signature">{text.role}</h1>
             <p className="index-role">{text.pitch}</p>
+            <p className="portfolio-stack">
+              TypeScript · React · Java · Python · AWS · Terraform
+            </p>
             <p className="career-open">{text.open}</p>
             <div className="portfolio-links">
               <a href={`mailto:${siteConfig.email}`}>
@@ -202,6 +205,19 @@ export async function HomeIndex({ locale }: { locale: Locale }) {
               );
             })}
           </div>
+          <a
+            className="career-lab"
+            href="https://github.com/arlequins/arlequins/blob/main/evaluation.md"
+          >
+            {
+              {
+                ko: "평가기 테스트 결과 보기 — 합성 오류 28건 탐지",
+                ja: "評価基盤の検証結果を見る（意図的に加えた誤り28件を検出）",
+                en: "See how the evaluator caught 28 injected faults",
+              }[locale]
+            }
+            <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
           <a
             className="career-lab"
             href="https://github.com/arlequins/template-knowledge-agent/blob/main/apps/indexer/src/evaluate-pilot-answers.ts"
