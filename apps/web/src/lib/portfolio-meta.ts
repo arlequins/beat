@@ -6,15 +6,15 @@ export function portfolioMeta(locale: Locale): Metadata {
   const [title, description] = {
     ja: [
       "Wonho An｜東京のAI・プロダクトエンジニア",
-      "東京を拠点に、韓国での勤務も可能です。TypeScriptとAWSを使った多言語サービス、UR賃貸の空室通知、AIエージェントと評価ハーネスの設計と実装を紹介します。",
+      "安原浩。韓国と日本で開発を経験し、現在はIDOMに勤務。東京・韓国で勤務可能です。LLM評価、AIエージェント、TypeScriptとAWSを使った個人開発のコードと検証結果を紹介します。",
     ],
     ko: [
       "Wonho An · AI·프로덕트 엔지니어",
-      "도쿄와 한국에서 AI 에이전트·개발 도구·풀스택 포지션을 찾고 있습니다. 다국어 웹 서비스, LINE 공실 알림과 AI 비서의 설계와 코드를 소개합니다.",
+      "안원호의 개발 포트폴리오. 한국과 일본에서 개발팀 리더와 테크 리드를 거쳐 현재 IDOM에서 일합니다. 도쿄와 한국에서 근무 가능합니다. AI 에이전트, LLM 평가 도구와 AWS 서비스 코드를 확인하세요.",
     ],
     en: [
       "Wonho An · AI & product engineer in Tokyo",
-      "Open to applied AI, developer tooling and full-stack roles in Tokyo and Korea. Explore my TypeScript and AWS work in publishing, rental alerts and AI assistants.",
+      "Tokyo-based engineer at IDOM with tech lead experience in Japan. Open to Tokyo or Korea. Explore my LLM evaluation tests, AI agents and TypeScript services on AWS.",
     ],
   }[locale];
   const images = [siteUrl("portfolio/ai-template-cover.png")];
