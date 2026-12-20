@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { LanguageSwitcher } from "~/components/blog/language-switcher";
 import { ThemeToggle } from "~/components/blog/theme-toggle";
-import { siteConfig } from "~/config/site";
+import { siteConfig, siteUrl } from "~/config/site";
 import { copy, isLocale, type Locale, localePath } from "~/lib/i18n";
 
 export function AppShell(props: { children: React.ReactNode }) {
@@ -295,6 +295,13 @@ export function AppShell(props: { children: React.ReactNode }) {
         <span>
           © {new Date().getFullYear()} {siteConfig.legalName}
         </span>
+        <a href={siteUrl("google/privacy.html")}>
+          {locale === "ko"
+            ? "개인정보 처리방침"
+            : locale === "ja"
+              ? "プライバシーポリシー"
+              : "Privacy"}
+        </a>
         <a href={`mailto:${siteConfig.email}`}>{text.email}</a>
       </footer>
     </div>

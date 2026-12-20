@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Privacy policy · Beat</title>
+  <link rel="icon" href="../favicon.svg">
+  <style>
+    :root { color-scheme: light dark; --ink: #172442; --paper: #faf9f5; --accent: #2b50ae; }
+    @media(prefers-color-scheme: dark) { :root { --ink: #edf1ff; --paper: #10162a; --accent: #9bbcff; } }
+    body { background: var(--paper); color: var(--ink); margin: auto; max-width: 44rem; padding: 2rem 6vw 4rem; font: 1.05rem/1.7 system-ui,sans-serif; }
+    a { color: var(--accent); text-underline-offset: .24em; }
+    nav, footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; font-size: .92rem; }
+    nav { padding-bottom: 1.5rem; border-bottom: 1px solid; }
+    nav a:first-child { font-weight: 750; letter-spacing: .06em; text-decoration: none; }
+    h1 { font: 500 clamp(2.45rem,7vw,4.25rem)/1.07 Georgia,serif; letter-spacing: -.04em; margin: 3rem 0 1.6rem; }
+    h2 { font-size: 1.25rem; margin: 2rem 0 .35rem; }
+    p { margin: .35rem 0 1.1rem; }
+    footer { margin-top: 3rem; padding-top: 1.35rem; border-top: 1px solid; }
+  </style>
+</head>
+<body>
+  <nav aria-label="Site"><a href="../">Beat</a><a href="./">Google connections</a></nav>
+  <main>
+    <h1>Privacy policy</h1>
+    <p>This policy covers Google accounts connected to <a href="./">Beat and its personal archive tools</a>. Reading the public blog requires no access to a Google account.</p>
+    <h2>Information used</h2>
+    <p>Beat requests basic Google profile and email permissions for administrator sign-in. It checks the account identifier and verified email to authorize the editor and manage its session.</p>
+    <p>Mailroom Relay reads the connected mailbox, including message headers, bodies, attachments, spam and trash. It uses the account address to verify the mailbox and message identifiers to avoid duplicate backups. It requests offline access to run while the owner is signed out.</p>
+    <p>The recovery tool checks the selected account and uses limited Drive file access to save and verify an encrypted recovery bundle. The bundle contains recovery material and checksums. Mail snapshots stay separate.</p>
+    <h2>Storage and sharing</h2>
+    <p>Beat uses GitHub Pages for public content and AWS for its publishing service. The backup worker uses Google Cloud Secret Manager for its credentials and private Cloud Storage for encrypted mail, sync progress and operational counts. The owner can restore mail locally. The recovery bundle is stored in the owner's Google Drive.</p>
+    <p>Google data is used to operate these features. It is not sold, used for advertising, published as blog content or used to train AI models. Service providers process data to host and operate the tools.</p>
+    <h2>Retention and removal</h2>
+    <p>The owner keeps archive copies for long-term recovery until explicitly removed. Disconnecting a Google account stops future access after authorization expires. It does not erase prior snapshots, restored files or recovery copies.</p>
+    <p>To withdraw access, open <a href="https://myaccount.google.com/connections">Google Account connections</a> and select Beat. For questions or deletion requests, use the email link in the <a href="../">Beat site footer</a>. Please do not include passwords, tokens or mail content.</p>
+  </main>
+  <footer><a href="../">Back to Beat</a><a href="https://myaccount.google.com/connections">Manage Google connections</a></footer>
+</body>
+</html>
