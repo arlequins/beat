@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Google connections · Beat</title>
+  <link rel="icon" href="../favicon.svg">
+  <style>
+    :root { color-scheme: light dark; --ink: #172442; --paper: #faf9f5; --accent: #2b50ae; }
+    @media(prefers-color-scheme: dark) { :root { --ink: #edf1ff; --paper: #10162a; --accent: #9bbcff; } }
+    body { background: var(--paper); color: var(--ink); margin: auto; max-width: 44rem; padding: 2rem 6vw 4rem; font: 1.05rem/1.7 system-ui,sans-serif; }
+    a { color: var(--accent); text-underline-offset: .24em; }
+    nav, footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; font-size: .92rem; }
+    nav { padding-bottom: 1.5rem; border-bottom: 1px solid; }
+    nav a:first-child { font-weight: 750; letter-spacing: .06em; text-decoration: none; }
+    h1 { font: 500 clamp(2.45rem,7vw,4.25rem)/1.07 Georgia,serif; letter-spacing: -.04em; margin: 3rem 0 1.6rem; }
+    h2 { font-size: 1.25rem; margin: 2rem 0 .35rem; }
+    p { margin: .35rem 0 1.1rem; }
+    footer { margin-top: 3rem; padding-top: 1.35rem; border-top: 1px solid; }
+  </style>
+</head>
+<body>
+  <nav aria-label="Site"><a href="../">Beat</a><a href="privacy.html">Privacy policy</a></nav>
+  <main>
+    <h1>Google connections</h1>
+    <p>Beat is a personal site for essays, fiction and software projects. Anyone can read the public site without signing in. Google sign-in is for the people who manage the site and its private archive.</p>
+    <h2>Publishing on Beat</h2>
+    <p>The editor checks the signed-in Google account against an administrator list before allowing access to publishing tools.</p>
+    <h2>Mailroom Relay</h2>
+    <p>The site owner can connect designated Gmail accounts to a daily backup. Read-only access lets the collector save original messages and attachments in encrypted snapshots. The collector cannot send, change or delete mail through this connection.</p>
+    <h2>Archive recovery</h2>
+    <p>A separate Drive connection stores an encrypted recovery bundle and the information needed to check its integrity. The recovery tool works with files it creates or that the owner explicitly shares with it.</p>
+    <p>See the <a href="privacy.html">privacy policy</a> for details on storage, retention and revoking access.</p>
+  </main>
+  <footer><a href="../">Back to Beat</a><a href="https://myaccount.google.com/connections">Manage Google connections</a></footer>
+</body>
+</html>
