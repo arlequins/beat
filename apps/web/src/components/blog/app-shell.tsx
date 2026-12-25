@@ -293,7 +293,7 @@ export function AppShell(props: { children: React.ReactNode }) {
       <main className="site-main">{props.children}</main>
       <footer className="site-footer compact-footer">
         <span>
-          © {new Date().getFullYear()} {siteConfig.legalName}
+          © {new Date().getFullYear()} {siteConfig.authorHandle}
         </span>
         <a href={siteUrl("google/privacy.html")}>
           {locale === "ko"
