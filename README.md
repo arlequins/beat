@@ -1,6 +1,6 @@
 # Beat · Multilingual publishing
 
-[日本語](https://arlequins.github.io/beat/ja/) · [한국어](https://arlequins.github.io/beat/ko/) · [English](https://arlequins.github.io/beat/) · [Contact Wonho An](mailto:harlequin.beat@gmail.com)
+[日本語](https://arlequins.github.io/beat/ja/) · [한국어](https://arlequins.github.io/beat/ko/) · [English](https://arlequins.github.io/beat/) · [Contact arlequins](mailto:harlequin.beat@gmail.com)
 
 I built Beat to keep published articles readable while I update the tools behind them. Next.js exports articles to GitHub Pages. A separate Hono API on AWS Lambda handles authenticated writes to versioned S3 storage.
 

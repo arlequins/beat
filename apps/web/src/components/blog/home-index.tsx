@@ -108,7 +108,7 @@ export async function HomeIndex({ locale }: { locale: Locale }) {
         <header className="portfolio-intro">
           <div>
             <p className="portfolio-author">
-              Wonho An <span>/</span> Tokyo
+              {siteConfig.authorHandle} <span>/</span> Tokyo
             </p>
             <h1 className="index-signature">{text.role}</h1>
             <p className="index-role">{text.pitch}</p>
@@ -122,11 +122,6 @@ export async function HomeIndex({ locale }: { locale: Locale }) {
                 <ArrowUpRight size={16} aria-hidden="true" />
               </a>
               <a href="#work">{text.featuredWork}</a>
-              <a
-                href={`https://www.linkedin.com/in/wonho-an-6432251a/${{ ja: "?locale=ja-JP", ko: "?locale=ko-KR", en: "" }[locale]}`}
-              >
-                LinkedIn <ArrowUpRight size={16} aria-hidden="true" />
-              </a>
               <a href={siteConfig.links.github}>
                 GitHub <ArrowUpRight size={16} aria-hidden="true" />
               </a>

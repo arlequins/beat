@@ -2,14 +2,14 @@ import { DEFAULT_LOCALHOST_SITE_URL } from "@arlequins/env/public-defaults";
 
 export const siteConfig = {
   description:
-    "Wonho An · AI & product engineer based in Tokyo and open to roles in Korea.",
+    "arlequins · AI & product engineer based in Tokyo and open to roles in Korea.",
   collaborator: "Lumen",
   email: "harlequin.beat@gmail.com",
   intro: "사람이 방향을 정하고, 빛이 가능성을 드러냅니다.",
   links: {
     github: "https://github.com/arlequins",
   },
-  legalName: "Wonho An",
+  authorHandle: "arlequins",
   name: "Arlequin",
   role: "AI & product engineer · TypeScript and AWS",
   shortName: "A×L",
