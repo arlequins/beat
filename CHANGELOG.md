@@ -2,6 +2,24 @@
 
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.81.0](https://github.com/arlequins/beat/compare/beat-v1.80.1...beat-v1.81.0) (2026-12-26)
+
+
+### Features
+
+* **web:** connect multilingual career profile to evaluation evidence ([#422](https://github.com/arlequins/beat/issues/422)) ([db5135c](https://github.com/arlequins/beat/commit/db5135cda8267b690ef7db0cdbeb2cda4056862c))
+
+
+### Bug Fixes
+
+* **deps:** address dependency security alerts ([#425](https://github.com/arlequins/beat/issues/425)) ([7dced9b](https://github.com/arlequins/beat/commit/7dced9b45ca42ec425423ea1cb71b44416effe36))
+* **deps:** secure remaining dependencies ([#426](https://github.com/arlequins/beat/issues/426)) ([852c890](https://github.com/arlequins/beat/commit/852c89021949e179fec0f1921545d53de2fb0843))
+
+
+### Performance Improvements
+
+* **api:** skip repeated S3 writes for existing reconciliation evidence ([#420](https://github.com/arlequins/beat/issues/420)) ([64d362e](https://github.com/arlequins/beat/commit/64d362e364a6ab60e59c714dec57356b64bf63a9))
+
 ## [1.80.1](https://github.com/arlequins/beat/compare/beat-v1.80.0...beat-v1.80.1) (2026-12-12)
 
 
