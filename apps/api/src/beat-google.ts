@@ -1,8 +1,14 @@
-import { createHmac, randomUUID, timingSafeEqual } from "node:crypto";
+import {
+  createHash,
+  createHmac,
+  randomUUID,
+  timingSafeEqual,
+} from "node:crypto";
 
 import { serverEnv } from "@arlequins/env/server-env";
 import { createRemoteJWKSet, jwtVerify } from "jose";
 import type { BeatAuthorizationRequest } from "./beat-oidc";
+import { ownerDigest, readerDigest } from "./google-identities";
 
 const GOOGLE_AUTHORIZATION_ENDPOINT =
   "https://accounts.google.com/o/oauth2/v2/auth";
@@ -10,15 +16,20 @@ const GOOGLE_TOKEN_ENDPOINT = "https://oauth2.googleapis.com/token";
 const GOOGLE_JWKS_URI = "https://www.googleapis.com/oauth2/v3/certs";
 const GOOGLE_ISSUERS = ["https://accounts.google.com", "accounts.google.com"];
 const STATE_TTL_SECONDS = 10 * 60;
-// Owner-only features keep this narrower identity check than Google SSO.
-export const GOOGLE_ALLOWED_EMAIL = "tiret.rouge@gmail.com";
-const GOOGLE_SSO_ALLOWED_EMAILS = new Set([
-  GOOGLE_ALLOWED_EMAIL,
-  "beat.lumen@gmail.com",
-]);
+function identityDigest(email: string) {
+  return createHash("sha256").update(email.trim().toLowerCase()).digest("hex");
+}
+
+export function isGoogleOwner(email: string) {
+  return identityDigest(email) === ownerDigest;
+}
+
+export function isGoogleReader(email: string) {
+  return identityDigest(email) === readerDigest;
+}
 
 export function isAllowedGoogleEmail(email: string) {
-  return GOOGLE_SSO_ALLOWED_EMAILS.has(email.trim().toLowerCase());
+  return isGoogleOwner(email) || isGoogleReader(email);
 }
 
 type GoogleStateRequest = Pick<

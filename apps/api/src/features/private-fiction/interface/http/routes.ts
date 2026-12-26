@@ -3,7 +3,7 @@ import { type OpenAPIHono, z } from "@hono/zod-openapi";
 import type { Context } from "hono";
 import type { ApiBindings } from "../../../../app";
 import type { ActiveAdmin } from "../../../../beat-auth";
-import { GOOGLE_ALLOWED_EMAIL } from "../../../../beat-google";
+import { isGoogleOwner, isGoogleReader } from "../../../../beat-google";
 import type { PrivateFictionGitHubActionsIdentity } from "../../github-actions-identity";
 import {
   MAX_PRIVATE_FICTION_ANNOTATION_BYTES,
@@ -15,8 +15,6 @@ import {
   PrivateFictionStorageError,
   type PrivateFictionWork,
 } from "../../s3-private-fiction-repository";
-
-const PRIVATE_FICTION_READER_EMAIL = "beat.lumen@gmail.com";
 
 const saveSchema = z.object({
   expectedEtag: z.string().max(256).nullable(),
@@ -148,8 +146,8 @@ export function registerPrivateFictionRoutes(
       const email = identity.email.trim().toLowerCase();
       if (
         !identity.subject.trim() ||
-        (email !== GOOGLE_ALLOWED_EMAIL &&
-          (permission !== "read" || email !== PRIVATE_FICTION_READER_EMAIL))
+        (!isGoogleOwner(email) &&
+          (permission !== "read" || !isGoogleReader(email)))
       )
         return { response: context.json({ error: "Not found" }, 404) };
       return { identity };
@@ -169,8 +167,7 @@ export function registerPrivateFictionRoutes(
     if (access.response) return access;
     try {
       const catalog = await options.store.getCatalog({
-        initializeIfMissing:
-          access.identity.email.trim().toLowerCase() === GOOGLE_ALLOWED_EMAIL,
+        initializeIfMissing: isGoogleOwner(access.identity.email),
       });
       const work = catalog.works.find((entry) => entry.id === workId);
       if (
@@ -194,8 +191,7 @@ export function registerPrivateFictionRoutes(
     if (access.response) return access.response;
     try {
       const catalog = await options.store.getCatalog({
-        initializeIfMissing:
-          access.identity.email.trim().toLowerCase() === GOOGLE_ALLOWED_EMAIL,
+        initializeIfMissing: isGoogleOwner(access.identity.email),
       });
       return context.json({
         etag: catalog.etag,

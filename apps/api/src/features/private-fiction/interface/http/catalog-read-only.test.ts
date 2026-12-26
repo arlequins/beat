@@ -74,7 +74,7 @@ describe("private catalog GET through the real S3 repository", () => {
       `does not initialize a reader catalog on ${path} after %j`,
       async (error) => {
         const { app, commands, headers } = await fixture(
-          "beat.lumen@gmail.com",
+          "reader@example.com",
           error,
         );
         const response = await app.request(path, { headers });
@@ -101,7 +101,7 @@ describe("private catalog GET through the real S3 repository", () => {
       `preserves owner catalog initialization on ${path} after %j`,
       async (error) => {
         const { app, commands, headers } = await fixture(
-          "tiret.rouge@gmail.com",
+          "owner@example.com",
           error,
         );
         expect((await app.request(path, { headers })).status).toBe(200);
@@ -125,7 +125,7 @@ describe("private catalog GET through the real S3 repository", () => {
     );
 
     it(`reads an existing catalog and body without writing on ${path}`, async () => {
-      const { app, commands, headers } = await fixture("beat.lumen@gmail.com");
+      const { app, commands, headers } = await fixture("reader@example.com");
       const response = await app.request(path, { headers });
       expect(response.status).toBe(200);
       const body = await response.json();
