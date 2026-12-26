@@ -1,7 +1,6 @@
 import { OpenAPIHono } from "@hono/zod-openapi";
 import { describe, expect, it, vi } from "vitest";
 import type { ApiBindings } from "../../../../app";
-import { GOOGLE_ALLOWED_EMAIL } from "../../../../beat-google";
 import {
   type PrivateFictionCatalog,
   type PrivateFictionDocument,
@@ -43,7 +42,7 @@ function fixture() {
   registerPrivateFictionRoutes(app, {
     store,
     verifyAccessToken: async (token) => ({
-      email: token === "owner" ? GOOGLE_ALLOWED_EMAIL : "other@example.com",
+      email: token === "owner" ? "owner@example.com" : "other@example.com",
       subject: token,
     }),
     verifyGitHubActionsToken: vi.fn(async () => {

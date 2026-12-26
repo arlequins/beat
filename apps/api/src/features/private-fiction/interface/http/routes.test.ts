@@ -1,13 +1,12 @@
 import { createLogger } from "@arlequins/logger";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createApiApp } from "../../../../app";
-import { GOOGLE_ALLOWED_EMAIL } from "../../../../beat-google";
 import { PrivateFictionStorageError } from "../../s3-private-fiction-repository";
 
 afterEach(() => vi.unstubAllEnvs());
 
 describe("private fiction routes", () => {
-  it.each(["other@example.com", "beat.lumen@gmail.com"])(
+  it.each(["other@example.com", "reader@example.com"])(
     "denies private-fiction storage access to %s",
     async (email) => {
       const store = { get: vi.fn(), save: vi.fn() };
@@ -24,7 +23,7 @@ describe("private fiction routes", () => {
           revokeRefreshToken: vi.fn(),
           verifyAccessToken: vi.fn(async (token) => {
             if (token === "other") return { email, subject: "account-2" };
-            return { email: GOOGLE_ALLOWED_EMAIL, subject: "account-1" };
+            return { email: "owner@example.com", subject: "account-1" };
           }),
         },
       });
@@ -65,7 +64,7 @@ describe("private fiction routes", () => {
         refreshTokenPair: vi.fn(),
         revokeRefreshToken: vi.fn(),
         verifyAccessToken: vi.fn(async () => ({
-          email: GOOGLE_ALLOWED_EMAIL,
+          email: "owner@example.com",
           subject: "owner-account-id",
         })),
       },
@@ -228,7 +227,7 @@ describe("private fiction routes", () => {
         verifyAccessToken: vi.fn(async (token) => {
           if (token === "other")
             return { email: "other@example.com", subject: "account-2" };
-          return { email: GOOGLE_ALLOWED_EMAIL, subject: "account-1" };
+          return { email: "owner@example.com", subject: "account-1" };
         }),
       },
     });
@@ -303,8 +302,8 @@ describe("private fiction routes", () => {
         verifyAccessToken: vi.fn(async (token) => {
           if (token === "invalid") throw new Error("bad token");
           if (token === "empty-subject")
-            return { email: GOOGLE_ALLOWED_EMAIL, subject: "  " };
-          return { email: GOOGLE_ALLOWED_EMAIL, subject: "owner-id" };
+            return { email: "owner@example.com", subject: "  " };
+          return { email: "owner@example.com", subject: "owner-id" };
         }),
       },
     });

@@ -128,7 +128,7 @@ afterEach(() => {
 });
 
 describe("Beat S3 authentication", () => {
-  describe.each(["tiret.rouge@gmail.com", "beat.lumen@gmail.com"])(
+  describe.each(["owner@example.com", "reader@example.com"])(
     "Google administrator %s",
     (email) => {
       it("provisions once and requires the same bound Google subject", async () => {
@@ -256,12 +256,12 @@ describe("Beat S3 authentication", () => {
     const harness = s3Harness();
     const { auth } = await loadAuth();
     const owner = await auth.authenticateBeatGoogleAdmin(
-      "tiret.rouge@gmail.com",
+      "owner@example.com",
       "owner-google-subject",
       harness.client,
     );
     const lumen = await auth.authenticateBeatGoogleAdmin(
-      "beat.lumen@gmail.com",
+      "reader@example.com",
       "lumen-google-subject",
       harness.client,
     );
@@ -269,15 +269,15 @@ describe("Beat S3 authentication", () => {
     expect(owner!.subject).not.toBe(lumen!.subject);
     await expect(
       auth.authenticateBeatGoogleAdmin(
-        "beat.lumen@gmail.com",
+        "reader@example.com",
         "owner-google-subject",
         harness.client,
       ),
     ).resolves.toBeUndefined();
-    await auth.disableBeatAdmin("beat.lumen@gmail.com", harness.client);
+    await auth.disableBeatAdmin("reader@example.com", harness.client);
     await expect(
       auth.authenticateBeatGoogleAdmin(
-        "tiret.rouge@gmail.com",
+        "owner@example.com",
         "owner-google-subject",
         harness.client,
       ),
@@ -292,7 +292,7 @@ describe("Beat S3 authentication", () => {
     "beatlumen@gmail.com",
     "tiret.rouge@googlemail.com",
     "beat.lumen@googlemail.com",
-    "beat.lumen@gmail.com.example.com",
+    "reader@example.com.example.com",
     "beat. lumen@gmail.com",
   ])(
     "rejects %s before looking up or provisioning an administrator",

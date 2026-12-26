@@ -61,7 +61,8 @@ function signedState(payload: unknown) {
 describe("Beat Google SSO", () => {
   it("preserves the separate private-fiction owner identity", async () => {
     const google = await loadGoogle();
-    expect(google.GOOGLE_ALLOWED_EMAIL).toBe("tiret.rouge@gmail.com");
+    expect(google.isGoogleOwner("owner@example.com")).toBe(true);
+    expect(google.isGoogleOwner("reader@example.com")).toBe(false);
   });
 
   it("creates a signed Google authorization URL and round-trips its state", async () => {
@@ -190,7 +191,7 @@ describe("Beat Google SSO", () => {
     ).rejects.toThrow("Google token response did not include an ID token");
   });
 
-  it.each(["tiret.rouge@gmail.com", "beat.lumen@gmail.com"])(
+  it.each(["owner@example.com", "reader@example.com"])(
     "accepts %s with case and surrounding whitespace normalization only",
     async (email) => {
       const { google, jwtVerify } = await loadGoogleWithClaims({
@@ -218,7 +219,7 @@ describe("Beat Google SSO", () => {
     "beatlumen@gmail.com",
     "tiret.rouge@googlemail.com",
     "beat.lumen@googlemail.com",
-    "beat.lumen@gmail.com.example.com",
+    "reader@example.com.example.com",
     "beat. lumen@gmail.com",
   ])("rejects non-allowlisted accounts and aliases: %s", async (email) => {
     const { google } = await loadGoogleWithClaims({
@@ -232,7 +233,7 @@ describe("Beat Google SSO", () => {
     ).rejects.toThrow("Google account is not allowed for this Beat");
   });
 
-  it.each(["tiret.rouge@gmail.com", "beat.lumen@gmail.com"])(
+  it.each(["owner@example.com", "reader@example.com"])(
     "requires verified email, nonce, and subject claims for %s",
     async (email) => {
       const payload = {
@@ -271,7 +272,7 @@ describe("Beat Google SSO", () => {
       createRemoteJWKSet: vi.fn(() => publicKey),
     }));
     const google = await loadGoogle();
-    for (const email of ["tiret.rouge@gmail.com", "beat.lumen@gmail.com"]) {
+    for (const email of ["owner@example.com", "reader@example.com"]) {
       for (const [issuer, audience, accepted] of [
         ["https://accounts.google.com", "google-client-id", true],
         ["accounts.google.com", "google-client-id", true],

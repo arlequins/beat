@@ -1,14 +1,13 @@
 import { createLogger } from "@arlequins/logger";
 import { describe, expect, it, vi } from "vitest";
 import { createApiApp } from "../../../../app";
-import { GOOGLE_ALLOWED_EMAIL } from "../../../../beat-google";
 import type { PrivateFictionPort } from "./routes";
 
 const editionPath =
   "/admin/private-fictions/reality-error-0/editions/prequel-final-001-058-20261013-v5-0-0";
 const readPaths = ["/admin/private-fictions", editionPath];
 
-function fixture(email = "beat.lumen@gmail.com", subject = "reader-id") {
+function fixture(email = "reader@example.com", subject = "reader-id") {
   const document = {
     etag: "document",
     source: "# 1화\n\nReading fixture",
@@ -75,11 +74,7 @@ function expectNoStorageAccess(store: PrivateFictionPort) {
 }
 
 describe("private fiction reading access", () => {
-  it.each([
-    GOOGLE_ALLOWED_EMAIL,
-    "beat.lumen@gmail.com",
-    " BEAT.LUMEN@GMAIL.COM ",
-  ])(
+  it.each(["owner@example.com", "reader@example.com", " READER@EXAMPLE.COM "])(
     "allows verified %s to read the catalog and edition body",
     async (email) => {
       const { app, catalog, document, headers, store, verifyAccessToken } =
@@ -107,7 +102,7 @@ describe("private fiction reading access", () => {
     "beat.lumen+test@gmail.com",
     "beatlumen@gmail.com",
     "beat.lumen@googlemail.com",
-    "beat.lumen@gmail.com.example.com",
+    "reader@example.com.example.com",
   ])("denies %s before any storage access", async (email) => {
     const { app, headers, store } = fixture(email);
     for (const path of readPaths) {
@@ -135,7 +130,7 @@ describe("private fiction reading access", () => {
     expectNoStorageAccess(store);
   });
 
-  it.each([GOOGLE_ALLOWED_EMAIL, "beat.lumen@gmail.com"])(
+  it.each(["owner@example.com", "reader@example.com"])(
     "rejects a verified %s identity without a subject",
     async (email) => {
       const { app, headers, store } = fixture(email, "  ");
