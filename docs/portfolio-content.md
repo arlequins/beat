@@ -99,3 +99,12 @@ The weekly-writing scheduler creates a bot-authored pull request rather than
 pushing directly to `main`. Follow the
 [weekly writing pull-request automation](weekly-writing-automation.md) contract
 when configuring or updating that scheduler.
+
+## Local model replay
+
+The home page links to a static, trilingual replay. Its browser files come from
+[the measured lab](https://github.com/arlequins/template-agent/tree/0d0bed53be31551575fbfd6eb43292d24d0a39ac/examples/agent-lab).
+Run the lab tests and export command in that checkout into a new directory.
+Compare its seven files with apps/web/public/agent-lab before updating them
+together. Review the case study and its translations when changing data.
+The public site never needs a model server, keys or inference permissions.
