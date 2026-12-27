@@ -3833,6 +3833,38 @@
 .home-index .portfolio-links {
   flex-wrap: wrap;
 }
+.model-replay {
+  display: grid;
+  gap: 0.65rem;
+  padding: clamp(1rem, 3.5vw, 2rem);
+  margin-block: 1.75rem;
+  border: 1px solid var(--ink);
+  border-radius: 1.25rem;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.model-replay:hover,
+.model-replay:focus-visible {
+  background: var(--paper-deep);
+}
+.model-replay span {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font:
+    650 0.75rem / 1.4 ui-monospace,
+    monospace;
+  letter-spacing: 0.065em;
+}
+.model-replay strong {
+  font-size: clamp(1.25rem, 3vw, 1.85rem);
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+}
+.model-replay p {
+  margin: 0;
+  line-height: 1.65;
+}
 .citation-lab {
   scroll-margin-top: 5rem;
   margin: 2rem 0;

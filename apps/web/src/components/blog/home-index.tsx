@@ -83,6 +83,24 @@ export async function HomeIndex({ locale }: { locale: Locale }) {
   const [posts, stories] = await Promise.all([getPosts(), getStories()]);
   const novels = getNovelCollections(stories);
   const text = labels[locale];
+  const replayUrl = siteAssetPath(`/agent-lab/replay.html?lang=${locale}`);
+  const replay = {
+    ko: [
+      "모델 실측 비교",
+      "15번 더 물었는데 정답은 몇 개 늘었을까?",
+      "같은 도서관 질문 12개에 두 모델이 고른 출처를 검토하고, 재시도에 든 시간과 토큰을 비교하세요.",
+    ],
+    ja: [
+      "モデルの実測比較",
+      "15回聞き直すと、正解は何問増えるか。",
+      "図書館に関する12問で、2つのモデルが選んだ根拠を確かめ、再試行にかかった時間とトークン数を比較できます。",
+    ],
+    en: [
+      "Compare model runs",
+      "What did 15 extra calls buy?",
+      "Review the sources two models picked for 12 library questions. Toggle retries to see the time and tokens they used.",
+    ],
+  }[locale];
   const featuredProject = projects[0]
     ? localizedProjectCopy(locale, projects[0])
     : undefined;
@@ -123,6 +141,7 @@ export async function HomeIndex({ locale }: { locale: Locale }) {
                 <ArrowUpRight size={16} aria-hidden="true" />
               </a>
               <a href="#work">{text.featuredWork}</a>
+              <a href={replayUrl}>{replay[0]}</a>
               <a href="#citation-lab">
                 {
                   {
@@ -189,6 +208,14 @@ export async function HomeIndex({ locale }: { locale: Locale }) {
               ) : null}
             </section>
           ) : null}
+          <a className="model-replay" href={replayUrl}>
+            <span>
+              AI AGENT ENGINEERING LAB{" "}
+              <ArrowUpRight aria-hidden="true" size={17} />
+            </span>
+            <strong>{replay[1]}</strong>
+            <p>{replay[2]}</p>
+          </a>
           <CitationLab locale={locale} />
           <div className="career-pair">
             {projects.slice(1).map((p, i) => {

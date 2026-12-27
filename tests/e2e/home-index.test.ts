@@ -93,6 +93,32 @@ for (const locale of ["ko", "en", "ja"]) {
   });
 }
 
+for (const locale of ["en", "ja", "ko"]) {
+  test(`${locale} portfolio replays local model evidence and keeps decisions local`, async ({
+    page,
+  }) => {
+    const prefix = locale === "en" ? "" : `/${locale}`;
+    await page.goto(`${prefix}/`);
+    await expect(
+      page.locator(".portfolio-links a[href*='agent-lab']"),
+    ).toHaveCount(1);
+    await page.locator(".model-replay").click();
+    await expect(page.locator("html")).toHaveAttribute("lang", locale);
+    await expect(page.locator("#cases button")).toHaveCount(12);
+    await page.locator("#retry").press("Enter");
+    await expect(page.locator("#summary")).toContainText("11.96");
+    await page.locator("#cases button").nth(7).click();
+    await expect(page.locator(".log")).toHaveCount(2);
+    await page.locator("#no").press("Space");
+    await expect(page.locator("#verdict")).toContainText("X · None");
+    await page.locator("#once").click();
+    await expect(page.locator(".log")).toHaveCount(1);
+    await expect(page.locator("#no")).toHaveAttribute("aria-pressed", "false");
+    await page.goto(`${prefix}/posts/agent-lab-retry-cost/`);
+    await expect(page.locator("article")).toContainText("2,622");
+  });
+}
+
 test("home and featured work remain readable at narrow mobile widths", async ({
   page,
 }) => {

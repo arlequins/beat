@@ -30,6 +30,47 @@ function editorialArticle(
 }
 
 const english: Record<string, LocalizedArticle> = {
+  "agent-lab-retry-cost": {
+    title: "Fifteen extra model calls, zero extra correct answers",
+    excerpt:
+      "I tested citation selection on 12 library questions. Retrying the misses added 2,622 tokens and 11.96 seconds.",
+    intro:
+      "“What time does the reading room open on Sunday?” Both models picked the sentence about 9 a.m. on weekdays. I told each model its choice was wrong and asked again. Both chose the same sentence. The word that mattered was Sunday.",
+    sections: [
+      {
+        heading: "Separating format from evidence",
+        paragraphs: [
+          "I built a small library desk in AI Agent Engineering Lab to decide when a second model call earns its cost. I started with a question I could score exactly. Could the model point to the sentence that answered the visitor?",
+          "I labeled six English excerpts A through F and reserved X for insufficient evidence. I wrote four questions each in English, Japanese and Korean. One in each language had no answer in the excerpts. A constrained response contained just one source ID. That let me check the output format separately from the choice of evidence.",
+        ],
+      },
+      {
+        heading: "Where the extra seconds went",
+        paragraphs: [
+          "Qwen2.5 0.5B Instruct got 2 of 12 right. Qwen3 0.6B got 7. On each mismatch the harness identified the rejected choice and allowed one more try without giving away the answer. Neither model recovered a single miss. Both missed all three unanswerable questions.",
+          "Calls rose from 24 to 39. Combined input and output grew from 3,835 to 6,457 tokens. Extra requests took 11.96 seconds in total. For the smaller model, median time per question rose from 640 to 1,364 ms.",
+          "I ran the models locally on CPU. External API fees were $0. I excluded startup, electricity and hardware. The first-attempt view uses the same trace with retries filtered out. A second run reproduced the scores and token counts. Timing varied.",
+        ],
+      },
+      {
+        heading: "A reason to stop",
+        paragraphs: [
+          "The replay opens with retries off. Switch them on, open case 8 and decide whether to accept the weekday excerpt. Your decision stays in the browser.",
+          "A real help desk rarely has an answer key. Next I would check whether the evidence covers conditions that change the answer, such as the day of the week. If Sunday is missing, look for another source or withhold the answer. These 12 cases alone cannot tell us which model is generally better.",
+        ],
+      },
+    ],
+    sources: [
+      {
+        label: "Review case 8 in the replay",
+        url: "https://arlequins.github.io/beat/agent-lab/replay.html?lang=en",
+      },
+      {
+        label: "Source code and recorded measurements",
+        url: "https://github.com/arlequins/template-agent/tree/main/examples/agent-lab",
+      },
+    ],
+  },
   "weekly-it-brief-2026-11-02": {
     title:
       "Weekly IT Brief — Execution environments and evidence for automation",
@@ -939,6 +980,47 @@ const english: Record<string, LocalizedArticle> = {
 };
 
 const japanese: Record<string, LocalizedArticle> = {
+  "agent-lab-retry-cost": {
+    title: "15回聞き直しても、正解は増えなかった",
+    excerpt:
+      "図書館に関する12問で、ローカルモデル2つが選んだ出典を検証した。再試行に費やしたのは2,622トークンと11.96秒。",
+    intro:
+      "「日曜日の閲覧室の開館時刻を教えてください」。どちらのモデルも「平日は午前9時に開く」と書かれた一文を選んだ。間違いだと伝え、もう一度聞いた。両方とも同じ文を選んだ。肝心なのは「日曜日」だった。",
+    sections: [
+      {
+        heading: "形式のチェックと根拠のチェックを分ける",
+        paragraphs: [
+          "モデルをもう一度呼ぶだけの価値があるのは、どんなときだろう。AI Agent Engineering Lab に小さな図書館の案内カウンターを作り、まずは正誤をはっきり判定できる出典選択から試した。",
+          "英語の抜粋6件に A から F までの記号を付けた。該当する記述がなければ X を選べる。韓国語、日本語、英語で4問ずつ用意し、各言語の1問は資料だけでは答えられないようにした。出力を記号1つに絞ると、形式が正しいかどうかと、根拠が適切かどうかを別々に検証できる。",
+        ],
+      },
+      {
+        heading: "追加の11.96秒で何が変わったか",
+        paragraphs: [
+          "Qwen2.5 0.5B Instruct は12問中2問、Qwen3 0.6B は7問に正解した。正解表と違う場合だけ、直前の選択が誤りだと伝え、正解を伏せたまま一度だけ再試行した。正解数は変わらず、資料に答えのない3問はどちらも全問不正解だった。",
+          "呼び出しは合計24回から39回に、入出力の合計は3,835トークンから6,457トークンに増えた。追加の呼び出しにかかった時間は計11.96秒。小さい方のモデルでは、1問当たりの処理時間の中央値が640ミリ秒から1,364ミリ秒に延びた。",
+          "ローカルの CPU で動かしたため、外部 API の料金は0ドル。起動時間、電気代、機器の費用は集計から外した。初回の数値は同じ記録から再試行分を除いて求めた。再計測でも正解数とトークン数は一致し、処理時間は変動した。",
+        ],
+      },
+      {
+        heading: "次の1回をどう判断するか",
+        paragraphs: [
+          "再生画面は初回の結果から始まる。再試行を有効にして第8問を開き、平日の記述を根拠として認めるかどうか判断してみてほしい。判定はブラウザの外には送られない。",
+          "実際の窓口に正解表はない。次は、曜日のように答えを左右する条件が資料に含まれるかを先に調べたい。日曜日の記載がなければ、別の資料を探すか、回答を保留する。今回の12問だけでモデル全体の優劣までは判断できない。",
+        ],
+      },
+    ],
+    sources: [
+      {
+        label: "再生画面で第8問を確認",
+        url: "https://arlequins.github.io/beat/agent-lab/replay.html?lang=ja",
+      },
+      {
+        label: "実装と実測データ",
+        url: "https://github.com/arlequins/template-agent/tree/main/examples/agent-lab",
+      },
+    ],
+  },
   "weekly-it-brief-2026-11-02": {
     title: "週刊 IT ブリーフ — 自動化の実行環境と判断の根拠",
     excerpt:
