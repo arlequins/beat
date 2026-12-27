@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { CitationLab } from "~/components/blog/citation-lab";
 import { HomeScene } from "~/components/blog/home-scene";
 import { PortfolioKnot } from "~/components/blog/portfolio-knot";
 import { siteAssetPath, siteConfig } from "~/config/site";
@@ -122,6 +123,15 @@ export async function HomeIndex({ locale }: { locale: Locale }) {
                 <ArrowUpRight size={16} aria-hidden="true" />
               </a>
               <a href="#work">{text.featuredWork}</a>
+              <a href="#citation-lab">
+                {
+                  {
+                    ko: "AI 평가 체험",
+                    ja: "AI評価を試す",
+                    en: "Try the AI demo",
+                  }[locale]
+                }
+              </a>
               <a href={siteConfig.links.github}>
                 GitHub <ArrowUpRight size={16} aria-hidden="true" />
               </a>
@@ -179,6 +189,7 @@ export async function HomeIndex({ locale }: { locale: Locale }) {
               ) : null}
             </section>
           ) : null}
+          <CitationLab locale={locale} />
           <div className="career-pair">
             {projects.slice(1).map((p, i) => {
               const work = localizedProjectCopy(locale, p);
